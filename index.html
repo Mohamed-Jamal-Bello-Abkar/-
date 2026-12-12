@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B4D3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>مُتقِن البقرة — اختبار حفظ سورة البقرة (ص 2 – 21 | مصحف المدينة)</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6EE;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3ECE0;
+      --emerald: #1B4D3E;
+      --emerald-light: #276955;
+      --emerald-pale: #E8F2EE;
+      --gold: #B8860B;
+      --gold-light: #D4A843;
+      --gold-pale: #FDF6E3;
+      --text-main: #1E2421;
+      --text-muted: #5A6660;
+      --border: #E2D9C8;
+      --success: #166534;
+      --success-bg: #DCFCE7;
+      --danger: #991B1B;
+      --danger-bg: #FEE2E2;
+      --shadow: 0 6px 24px rgba(27, 77, 62, 0.08);
+      --radius: 16px;
+      --font-ui: 'Segoe UI', 'Tahoma', 'Geeza Pro', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      --font-quran: 'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Noto Naskh Arabic', 'Geeza Pro', 'Arabic Typesetting', serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(184, 134, 11, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, var(--emerald) 0%, #12352A 100%);
+      color: #FFFDF7;
+      border-radius: 20px;
+      padding: 24px 24px 20px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(27, 77, 62, 0.18);
+      border: 1px solid rgba(212, 168, 67, 0.35);
+    }
+
+    .hero-ornament {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 140px;
+      height: 140px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 168, 67, 0.2);
+      border: 1px solid rgba(212, 168, 67, 0.5);
+      color: #FCE8B2;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-subtitle {
+      margin-top: 6px;
+      color: #D7E8E1;
+      font-size: 0.94rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.12);
+      color: #F4FAF7;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover { background: rgba(255, 255, 255, 0.2); }
+    .nav-tab.active {
+      background: #FFFDF7;
+      color: var(--emerald);
+      border-color: #FFFDF7;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--emerald);
+      line-height: 1.2;
+    }
+
+    .stat-value.gold { color: var(--gold); }
+    .stat-value.danger { color: var(--danger); }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 77, 62, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--emerald-light); transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #9A6F04 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+    }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--emerald);
+      border: 1.5px solid var(--emerald);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--emerald-pale); }
+
+    .btn-danger-outline {
+      background: #FFFFFF;
+      color: var(--danger);
+      border: 1.5px solid #FCA5A5;
+    }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+
+    .btn-sm { padding: 7px 14px; font-size: 0.85rem; border-radius: 9px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--emerald); }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-pill {
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .mode-pill:hover { border-color: var(--emerald-light); }
+    .mode-pill.selected {
+      background: var(--emerald-pale);
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(27, 77, 62, 0.12);
+    }
+    .mode-pill-title { font-weight: 700; font-size: 0.93rem; color: var(--emerald); display: block; }
+    .mode-pill-desc { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; display: block; }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.86rem;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .history-score {
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .score-high { background: var(--success-bg); color: var(--success); }
+    .score-mid { background: var(--gold-pale); color: #8A6200; }
+    .score-low { background: var(--danger-bg); color: var(--danger); }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
+      transition: width 0.3s ease;
+    }
+
+    .question-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .meta-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--emerald-pale);
+      color: var(--emerald);
+    }
+    .meta-tag.gold {
+      background: var(--gold-pale);
+      color: #855E00;
+      border: 1px solid rgba(184, 134, 11, 0.25);
+    }
+
+    .question-instruction {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .ayah-box {
+      font-family: var(--font-quran);
+      font-size: 1.5rem;
+      line-height: 2.15;
+      background: linear-gradient(180deg, #FFFDF8 0%, #F9F3E6 100%);
+      border: 1.5px solid #DECFA8;
+      border-right: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      color: #161D19;
+      text-align: justify;
+    }
+
+    .ayah-num {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-pale);
+      border: 1px solid rgba(184, 134, 11, 0.35);
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-family: var(--font-quran);
+      font-size: 1.25rem;
+      line-height: 1.9;
+      color: var(--text-main);
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--emerald);
+      background: var(--emerald-pale);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .option-letter {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 800;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #0F3D20;
+    }
+    .option-btn.correct .option-letter { background: var(--success); color: #FFF; }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #5C1010;
+    }
+    .option-btn.wrong .option-letter { background: var(--danger); color: #FFF; }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    .order-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: #FFF;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .order-text {
+      font-family: var(--font-quran);
+      font-size: 1.2rem;
+      line-height: 1.85;
+      flex: 1;
+    }
+    .order-arrows {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .arrow-btn {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 30px;
+      height: 26px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .arrow-btn:hover:not(:disabled) { background: var(--emerald-pale); }
+
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      animation: fadeIn 0.25s ease;
+    }
+    .feedback-box.ok {
+      background: #F0FDF4;
+      border: 1.5px solid #86EFAC;
+    }
+    .feedback-box.err {
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+    }
+    .feedback-status {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logic-link-card {
+      background: #FFFDF7;
+      border: 1px solid #E5C97B;
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+    .logic-link-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #855E00;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logic-link-text {
+      font-size: 0.93rem;
+      color: #2A251B;
+      line-height: 1.7;
+    }
+
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .reader-verse {
+      padding: 12px 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .reader-verse:last-child { border-bottom: none; }
+    .reader-verse-text {
+      font-family: var(--font-quran);
+      font-size: 1.4rem;
+      line-height: 2.1;
+    }
+    .reader-verse-link {
+      font-size: 0.83rem;
+      color: var(--emerald);
+      background: var(--emerald-pale);
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 35, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      border: 1px solid var(--border);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 1.25rem; }
+      .ayah-box { font-size: 1.3rem; padding: 14px; }
+      .option-btn { font-size: 1.12rem; padding: 12px; }
+    }
+  
+    .notice-banner {
+      background: linear-gradient(135deg, #FDF6E3 0%, #FFFDF7 100%);
+      border: 1.5px solid #D4A843;
+      border-right: 5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease;
+    }
+    .notice-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .notice-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .notice-close:hover { background: var(--bg-soft); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <svg class="hero-ornament" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,5 61,35 95,35 67,55 78,88 50,68 22,88 33,55 5,35 39,35" stroke="#FCE8B2" stroke-width="3" fill="none"/>
+        <circle cx="50" cy="50" r="28" stroke="#FCE8B2" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">
+            <span>۞</span>
+            <span>مُتقِن سورة البقرة — اختبار الحفظ والربط</span>
+          </h1>
+          <p class="hero-subtitle">مصحف المدينة المنورة (حفص) • الصفحات 2 إلى 21 (الآيات 1 – 141) • يعمل بدون إنترنت بالكامل</p>
+        </div>
+        <span class="hero-badge">حفظ محلي تلقائي على الجهاز</span>
+      </div>
+      <div class="nav-tabs" id="mainNav">
+        <button class="nav-tab active" data-view="home" id="tabHome">الرئيسية والاختبار</button>
+        <button class="nav-tab" data-view="reader" id="tabReader">مصحف المراجعة والروابط (ص 2–21)</button>
+      </div>
+    </header>
+
+    <main id="viewHome">
+      <div id="announcementBanner" class="notice-banner hidden">
+        <div>
+          <span class="notice-badge" id="noticeBadge">إشعار جديد</span>
+          <div style="font-weight:800; color:var(--emerald); font-size:0.98rem;" id="noticeTitle"></div>
+          <div style="font-size:0.88rem; color:var(--text-main); margin-top:2px;" id="noticeMessage"></div>
+        </div>
+        <button class="notice-close" id="btnDismissNotice" title="إخفاء">✕</button>
+      </div>
+      <section class="card">
+        <div class="card-title">
+          <span>📊 لوحة التقدم وسجل الإتقان</span>
+          <button class="btn btn-danger-outline btn-sm" id="btnResetStats">مسح السجل</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="statSessions">0</div>
+            <div class="stat-label">عدد الجلسات</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="statAnswered">0</div>
+            <div class="stat-label">إجمالي الأسئلة المجابة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value gold" id="statAccuracy">0%</div>
+            <div class="stat-label">نسبة الإتقان</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value danger" id="statMissed">0</div>
+            <div class="stat-label">أسئلة متعثرة للمراجعة</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">
+          <button class="btn btn-gold" id="btnTestMissed" disabled>
+            <span>🔁 اختبار الأسئلة المتعثرة فقط</span>
+            <span id="missedBadge">(0)</span>
+          </button>
+          <span id="missedHint" style="font-size:0.85rem; color:var(--text-muted);"></span>
+        </div>
+
+        <div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--emerald); margin-bottom:8px;">سجل الجلسات الأخيرة:</div>
+          <div class="history-list" id="sessionHistoryList">
+            <div style="color:var(--text-muted); font-size:0.88rem;">لم تبدأ أي جلسة اختبار بعد. اختر إعداداتك بالأسفل وابدأ التسميع!</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>🎯 إعداد اختبار جديد</span>
+        </div>
+
+        <div style="font-size:0.88rem; font-weight:700; margin-bottom:8px;">1. اختر نوع الاختبار:</div>
+        <div class="mode-pills" id="modeSelector">
+          <button class="mode-pill selected" data-mode="comprehensive">
+            <span class="mode-pill-title">🌟 شامل (تركيز على الربط)</span>
+            <span class="mode-pill-desc">يمزج الآية التالية والسابقة، الصفحات، الأرباع، والمتشابهات</span>
+          </button>
+          <button class="mode-pill" data-mode="linking">
+            <span class="mode-pill-title">🔗 الربط (التالية والسابقة)</span>
+            <span class="mode-pill-desc">تركيز مكثف على ما قبل الآية وما بعدها لإتقان السرد</span>
+          </button>
+          <button class="mode-pill" data-mode="boundaries">
+            <span class="mode-pill-title">📄 ربط الصفحات والأرباع ۞</span>
+            <span class="mode-pill-desc">من نهاية صفحة لبداية التالية، ومن نهاية ربع لبداية ۞ التالي</span>
+          </button>
+          <button class="mode-pill" data-mode="mutashabihat">
+            <span class="mode-pill-title">🔍 المتشابهات اللفظية</span>
+            <span class="mode-pill-desc">تمييز الآيات المتشابهة مع ضوابط وروابط منطقية</span>
+          </button>
+          <button class="mode-pill" data-mode="endings">
+            <span class="mode-pill-title">✨ نهايات وفواصل الآيات</span>
+            <span class="mode-pill-desc">إكمال ختام الآية بدقة دون التباس</span>
+          </button>
+          <button class="mode-pill" data-mode="ordering">
+            <span class="mode-pill-title">🔢 ترتيب المقاطع</span>
+            <span class="mode-pill-desc">رتّب 4 آيات متتالية بالتسلسل الصحيح في المصحف</span>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="scopeType">2. نطاق الحفظ:</label>
+            <select id="scopeType">
+              <option value="all">الجزء كاملاً (ص 2 إلى ص 21 — الآيات 1–141)</option>
+              <option value="pages">نطاق صفحات محدد (مصحف المدينة)</option>
+              <option value="rub">ربع حزب محدد (۞)</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden" id="pageRangeGroup">
+            <label>من صفحة إلى صفحة (2 – 21):</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="number" id="pageFrom" min="2" max="21" value="2" />
+              <span>إلى</span>
+              <input type="number" id="pageTo" min="2" max="21" value="21" />
+            </div>
+          </div>
+
+          <div class="form-group hidden" id="rubSelectGroup">
+            <label for="rubSelect">اختر الربع:</label>
+            <select id="rubSelect">
+              <option value="1">الربع 1: البقرة 1 – 25 (ص 2–5)</option>
+              <option value="2">الربع 2: ۞ إن الله لا يستحيي 26 – 43 (ص 5–7)</option>
+              <option value="3">الربع 3: ۞ أتأمرون الناس بالبر 44 – 59 (ص 7–9)</option>
+              <option value="4">الربع 4: ۞ وإذ استسقى موسى 60 – 74 (ص 9–11)</option>
+              <option value="5">الربع 5 (حزب 2): ۞ أفتطمعون 75 – 91 (ص 11–14)</option>
+              <option value="6">الربع 6: ۞ ولقد جاءكم موسى 92 – 105 (ص 14–16)</option>
+              <option value="7">الربع 7: ۞ ما ننسخ من آية 106 – 123 (ص 17–19)</option>
+              <option value="8">الربع 8: ۞ وإذ ابتلى إبراهيم 124 – 141 (ص 20–21)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="difficultySelect">3. مستوى الصعوبة:</label>
+            <select id="difficultySelect">
+              <option value="medium">متوسط (آية كاملة + خيارات واضحة)</option>
+              <option value="hard" selected>متقدم (خيارات متقاربة ومضللة ذكية)</option>
+              <option value="huffaz">تحدي الحفّاظ (مقاطع مختصرة + أقصى تشابه)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="countSelect">4. عدد الأسئلة:</label>
+            <select id="countSelect">
+              <option value="10">10 أسئلة</option>
+              <option value="20" selected>20 سؤالاً</option>
+              <option value="35">35 سؤالاً</option>
+              <option value="50">50 سؤالاً</option>
+              <option value="999">كل الأسئلة المتاحة في النطاق</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnStartQuiz" style="width:100%; padding:14px; font-size:1.05rem;">
+          🚀 ابدأ الاختبار الآن
+        </button>
+      </section>
+    </main>
+
+    <section id="viewQuiz" class="hidden">
+      <div class="card">
+        <div class="quiz-topbar">
+          <div>
+            <span style="font-weight:800; color:var(--emerald); font-size:1.05rem;" id="quizProgressText">السؤال 1 من 20</span>
+            <span style="font-size:0.85rem; color:var(--text-muted); margin-right:10px;" id="quizScoreLive">الصحيحة: 0</span>
+          </div>
+          <button class="btn btn-danger-outline btn-sm" id="btnEndQuiz">
+            ✕ إنهاء الاختبار والعودة للرئيسية
+          </button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-fill" id="quizProgressBar" style="width:0%"></div>
+        </div>
+
+        <div class="question-meta" id="questionMeta"></div>
+        <div class="question-instruction" id="questionInstruction"></div>
+        <div class="ayah-box" id="questionPromptBox"></div>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div id="orderingContainer" class="hidden">
+          <div id="orderingList"></div>
+          <button class="btn btn-primary" id="btnCheckOrder" style="margin-top:10px;">تحقق من الترتيب</button>
+        </div>
+
+        <div id="feedbackContainer"></div>
+
+        <div style="margin-top:18px; display:flex; justify-content:flex-end;" id="nextBtnWrap" class="hidden">
+          <button class="btn btn-primary" id="btnNextQuestion">السؤال التالي ←</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewResults" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>🏆 نتيجة جلسة الاختبار</span>
+        </div>
+        <div class="stats-grid" id="resultsSummaryGrid"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+          <button class="btn btn-primary" id="btnBackHomeFromResults">العودة للصفحة الرئيسية</button>
+          <button class="btn btn-gold hidden" id="btnRetryWrongNow">🔁 اختبر أخطاء هذه الجلسة الآن</button>
+        </div>
+
+        <div id="resultsWrongReview"></div>
+      </div>
+    </section>
+
+    <section id="viewReader" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>📖 مصحف المراجعة والروابط السياقية (ص 2 – 21)</span>
+        </div>
+        <div class="reader-controls">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnPrevPage">→ الصفحة السابقة</button>
+            <select id="readerPageSelect" style="width:auto; min-width:170px;"></select>
+            <button class="btn btn-outline btn-sm" id="btnNextPage">الصفحة التالية ←</button>
+          </div>
+          <span class="meta-tag gold" id="readerPageInfo"></span>
+        </div>
+        <div id="readerVersesContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <h3 style="color:var(--emerald); margin-bottom:8px;" id="modalTitle">تأكيد</h3>
+      <p style="font-size:0.93rem; color:var(--text-muted);" id="modalMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" id="modalCancel">إلغاء</button>
+        <button class="btn btn-danger-outline btn-sm" id="modalConfirm">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AYAHS = [
+      { n: 1, p: 2, r: 1, t: "الم", end: "الم", link: "افتتاح السورة بالحروف المقطعة للتنبيه على إعجاز القرآن المكون من جنس حروفهم، تمهيداً للحديث عن الكتاب في الآية التالية." },
+      { n: 2, p: 2, r: 1, t: "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ", end: "هُدًى لِّلْمُتَّقِينَ", link: "بعد التحدي بـ(الم) أشار إلى أن هذا القرآن هو الكتاب الكامل الذي لا شك فيه، وحدّد المنتفعين به وهم المتقون." },
+      { n: 3, p: 2, r: 1, t: "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ", end: "وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ", link: "بيّنت أولى صفات المتقين: الإيمان بالغيب (القلب) ثم الصلاة (حق الله بالبدن) ثم الإنفاق (حق الخلق بالمال)." },
+      { n: 4, p: 2, r: 1, t: "وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنزِلَ إِلَيْكَ وَمَا أُنزِلَ مِن قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ", end: "وَبِالْآخِرَةِ هُمْ يُوقِنُونَ", link: "استكمالاً لصفات المتقين بعد الإيمان بالغيب والعمل: الإيمان بجميع الكتب السماوية واليقين باليوم الآخر." },
+      { n: 5, p: 2, r: 1, t: "أُولَٰئِكَ عَلَىٰ هُدًى مِّن رَّبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ", end: "وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ", link: "ختام مقطع المتقين ببيان ثمرتهم: الثبات على الهدى والفلاح، وهي آخر آية في الصفحة 2." },
+
+      { n: 6, p: 3, r: 1, t: "إِنَّ الَّذِينَ كَفَرُوا سَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ", end: "لَا يُؤْمِنُونَ", link: "بعد ذكر الصنف الأول (المتقين) في ص 2، تفتتح ص 3 بذكر الصنف الثاني المقابل وهم الكافرون المجاهرون." },
+      { n: 7, p: 3, r: 1, t: "خَتَمَ اللَّهُ عَلَىٰ قُلُوبِهِمْ وَعَلَىٰ سَمْعِهِمْ ۖ وَعَلَىٰ أَبْصَارِهِمْ غِشَاوَةٌ ۖ وَلَهُمْ عَذَابٌ عَظِيمٌ", end: "وَلَهُمْ عَذَابٌ عَظِيمٌ", link: "تعليل لعدم إيمانهم في الآية السابقة: طُبع على قلوبهم وسمعهم وغُشيت أبصارهم، فاستحقوا العذاب العظيم." },
+      { n: 8, p: 3, r: 1, t: "وَمِنَ النَّاسِ مَن يَقُولُ آمَنَّا بِاللَّهِ وَبِالْيَوْمِ الْآخِرِ وَمَا هُم بِمُؤْمِنِينَ", end: "وَمَا هُم بِمُؤْمِنِينَ", link: "بعد المتقين (4 آيات) والكافرين (آيتان)، يأتي الصنف الثالث الأخطر: المنافقون الذين يدّعون الإيمان بألسنتهم." },
+      { n: 9, p: 3, r: 1, t: "يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا أَنفُسَهُمْ وَمَا يَشْعُرُونَ", end: "وَمَا يَشْعُرُونَ", link: "تفسير لحالهم في ادعاء الإيمان: يظنون أنهم يخادعون الله والمؤمنين، لكن وبال الخداع يعود عليهم." },
+      { n: 10, p: 3, r: 1, t: "فِي قُلُوبِهِم مَّرَضٌ فَزَادَهُمُ اللَّهُ مَرَضًا ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ بِمَا كَانُوا يَكْذِبُونَ", end: "بِمَا كَانُوا يَكْذِبُونَ", link: "بيان علة نفاقهم وخداعهم: مرض الشك في قلوبهم، فربط المرض بالعذاب (الأليم) لكذبهم." },
+      { n: 11, p: 3, r: 1, t: "وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ", end: "إِنَّمَا نَحْنُ مُصْلِحُونَ", link: "الانتقال من وصف باطنهم (مرض القلوب) إلى كشف أقوالهم وأفعالهم عند نصحهم بترك الإفساد." },
+      { n: 12, p: 3, r: 1, t: "أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِن لَّا يَشْعُرُونَ", end: "وَلَٰكِن لَّا يَشْعُرُونَ", link: "ردٌّ مباشر وتكذيب لدعواهم (إنما نحن مصلحون) في الآية 11، وتنتهي بـ(لا يشعرون) كآية 9." },
+      { n: 13, p: 3, r: 1, t: "وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ قَالُوا أَنُؤْمِنُ كَمَا آمَنَ السُّفَهَاءُ ۗ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِن لَّا يَعْلَمُونَ", end: "وَلَٰكِن لَّا يَعْلَمُونَ", link: "النداء الثاني لنصحهم: بعد النهي عن الإفساد (11) يُؤمرون بالإيمان، والجهل بحقيقة السفه يناسبه (لا يعلمون)." },
+      { n: 14, p: 3, r: 1, t: "وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ", end: "إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ", link: "كشف تذبذبهم العملي بين لقائهم بالمؤمنين وخلوّهم برؤسائهم، وختمت باستهزائهم تمهيداً للرد عليها." },
+      { n: 15, p: 3, r: 1, t: "اللَّهُ يَسْتَهْزِئُ بِهِمْ وَيَمُدُّهُمْ فِي طُغْيَانِهِمْ يَعْمَهُونَ", end: "فِي طُغْيَانِهِمْ يَعْمَهُونَ", link: "جزاءً وفاقاً لاستهزائهم في الآية 14: الله يستهزئ بهم ويمهلهم في حيرتهم وضلالهم." },
+      { n: 16, p: 3, r: 1, t: "أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الضَّلَالَةَ بِالْهُدَىٰ فَمَا رَبِحَت تِّجَارَتُهُمْ وَمَا كَانُوا مُهْتَدِينَ", end: "وَمَا كَانُوا مُهْتَدِينَ", link: "خلاصة صفقة المنافقين الخاسرة (اشتروا الضلالة بالهدى) وتختم الصفحة 3 بسلب الهداية عنهم." },
+
+      { n: 17, p: 4, r: 1, t: "مَثَلُهُمْ كَمَثَلِ الَّذِي اسْتَوْقَدَ نَارًا فَلَمَّا أَضَاءَتْ مَا حَوْلَهُ ذَهَبَ اللَّهُ بِنُورِهِمْ وَتَرَكَهُمْ فِي ظُلُمَاتٍ لَّا يُبْصِرُونَ", end: "فِي ظُلُمَاتٍ لَّا يُبْصِرُونَ", link: "تبدأ ص 4 بضرب المثل الأول (الناري) لتجسيد خسارة المنافقين المذكورة في ختام ص 3 (آية 16)." },
+      { n: 18, p: 4, r: 1, t: "صُمٌّ بُكْمٌ عُمْيٌ فَهُمْ لَا يَرْجِعُونَ", end: "فَهُمْ لَا يَرْجِعُونَ", link: "نتيجة تركهم في الظلمات لا يبصرون: تعطّلت حواسهم عن الهدى فلا يرجعون إلى الحق." },
+      { n: 19, p: 4, r: 1, t: "أَوْ كَصَيِّبٍ مِّنَ السَّمَاءِ فِيهِ ظُلُمَاتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِم مِّنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ ۚ وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ", end: "وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ", link: "المثل الثاني (المائي) للمنافقين معطوف بـ(أو) على المثل الناري في آية 17." },
+      { n: 20, p: 4, r: 1, t: "يَكَادُ الْبَرْقُ يَخْطَفُ أَبْصَارَهُمْ ۖ كُلَّمَا أَضَاءَ لَهُم مَّشَوْا فِيهِ وَإِذَا أَظْلَمَ عَلَيْهِمْ قَامُوا ۚ وَلَوْ شَاءَ اللَّهُ لَذَهَبَ بِسَمْعِهِمْ وَأَبْصَارِهِمْ ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", end: "عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", link: "تفصيل لحالهم مع البرق والرعد المذكورين في آية 19، وبيان قدرة الله على سلب حواسهم." },
+      { n: 21, p: 4, r: 1, t: "يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمُ الَّذِي خَلَقَكُمْ وَالَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ", end: "لَعَلَّكُمْ تَتَّقُونَ", link: "بعد عرض الأصناف الثلاثة (المتقين، الكافرين، المنافقين)، يأتي أول نداء عام للناس جميعاً بعبادة الخالق لتحقيق التقوى." },
+      { n: 22, p: 4, r: 1, t: "الَّذِي جَعَلَ لَكُمُ الْأَرْضَ فِرَاشًا وَالسَّمَاءَ بِنَاءً وَأَنزَلَ مِنَ السَّمَاءِ مَاءً فَأَخْرَجَ بِهِ مِنَ الثَّمَرَاتِ رِزْقًا لَّكُمْ ۖ فَلَا تَجْعَلُوا لِلَّهِ أَندَادًا وَأَنتُمْ تَعْلَمُونَ", end: "وَأَنتُمْ تَعْلَمُونَ", link: "دليل وحدانية الرب المستحق للعبادة في آية 21: خلْق الأرض والسماء والماء والرزق، ثم النهي عن الشرك." },
+      { n: 23, p: 4, r: 1, t: "وَإِن كُنتُمْ فِي رَيْبٍ مِّمَّا نَزَّلْنَا عَلَىٰ عَبْدِنَا فَأْتُوا بِسُورَةٍ مِّن مِّثْلِهِ وَادْعُوا شُهَدَاءَكُم مِّن دُونِ اللَّهِ إِن كُنتُمْ صَادِقِينَ", end: "إِن كُنتُمْ صَادِقِينَ", link: "بعد إثبات وحدانية الله (21-22)، يأتي إثبات صدق الرسالة والقرآن بتحدّي المرتابين بالإتيان بسورة من مثله." },
+      { n: 24, p: 4, r: 1, t: "فَإِن لَّمْ تَفْعَلُوا وَلَن تَفْعَلُوا فَاتَّقُوا النَّارَ الَّتِي وَقُودُهَا النَّاسُ وَالْحِجَارَةُ ۖ أُعِدَّتْ لِلْكَافِرِينَ", end: "أُعِدَّتْ لِلْكَافِرِينَ", link: "جواب التحدي في آية 23: إعلان عجزهم القطعي وتحذيرهم من النار المعدة للكافرين (ختام ص 4 بالوعيد)." },
+
+      { n: 25, p: 5, r: 1, t: "وَبَشِّرِ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أَنَّ لَهُمْ جَنَّاتٍ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ ۖ كُلَّمَا رُزِقُوا مِنْهَا مِن ثَمَرَةٍ رِّزْقًا ۙ قَالُوا هَٰذَا الَّذِي رُزِقْنَا مِن قَبْلُ ۖ وَأُتُوا بِهِ مُتَشَابِهًا ۖ وَلَهُمْ فِيهَا أَزْوَاجٌ مُّطَهَّرَةٌ ۖ وَهُمْ فِيهَا خَالِدُونَ", end: "وَهُمْ فِيهَا خَالِدُونَ", link: "على عادة القرآن في الجمع بين الترهيب والترغيب: بعد وعيد النار في ختام ص 4، تبدأ ص 5 ببشارة الجنة للمؤمنين (وهي نهاية الربع الأول)." },
+      { n: 26, p: 5, r: 2, rubStart: true, t: "۞ إِنَّ اللَّهَ لَا يَسْتَحْيِي أَن يَضْرِبَ مَثَلًا مَّا بَعُوضَةً فَمَا فَوْقَهَا ۚ فَأَمَّا الَّذِينَ آمَنُوا فَيَعْلَمُونَ أَنَّهُ الْحَقُّ مِن رَّبِّهِمْ ۖ وَأَمَّا الَّذِينَ كَفَرُوا فَيَقُولُونَ مَاذَا أَرَادَ اللَّهُ بِهَٰذَا مَثَلًا ۘ يُضِلُّ بِهِ كَثِيرًا وَيَهْدِي بِهِ كَثِيرًا ۚ وَمَا يُضِلُّ بِهِ إِلَّا الْفَاسِقِينَ", end: "إِلَّا الْفَاسِقِينَ", link: "بداية الربع الثاني (۞): رداً على استنكار الكفار للأمثال المضروبة في آيات 17-20، وتنتهي بوصف الفاسقين تمهيداً لتعريفهم." },
+      { n: 27, p: 5, r: 2, t: "الَّذِينَ يَنقُضُونَ عَهْدَ اللَّهِ مِن بَعْدِ مِيثَاقِهِ وَيَقْطَعُونَ مَا أَمَرَ اللَّهُ بِهِ أَن يُوصَلَ وَيُفْسِدُونَ فِي الْأَرْضِ ۚ أُولَٰئِكَ هُمُ الْخَاسِرُونَ", end: "أُولَٰئِكَ هُمُ الْخَاسِرُونَ", link: "تفسير لكلمة (الفاسقين) التي خُتمت بها آية 26 بذكر صفاتهم الثلاث: نقض العهد، قطع الأرحام، الإفساد." },
+      { n: 28, p: 5, r: 2, t: "كَيْفَ تَكْفُرُونَ بِاللَّهِ وَكُنتُمْ أَمْوَاتًا فَأَحْيَاكُمْ ۖ ثُمَّ يُمِيتُكُمْ ثُمَّ يُحْيِيكُمْ ثُمَّ إِلَيْهِ تُرْجَعُونَ", end: "ثُمَّ إِلَيْهِ تُرْجَعُونَ", link: "استنكار وتوبيخ لهؤلاء الخاسرين الكافرين بتذكيرهم بنعمة الإحياء بعد العدم والموت والبعث." },
+      { n: 29, p: 5, r: 2, t: "هُوَ الَّذِي خَلَقَ لَكُم مَّا فِي الْأَرْضِ جَمِيعًا ثُمَّ اسْتَوَىٰ إِلَى السَّمَاءِ فَسَوَّاهُنَّ سَبْعَ سَمَاوَاتٍ ۚ وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ", end: "وَهُوَ بِكُلِّ شَيْءٍ عَلِيمٌ", link: "بعد نعمة خلق الإنسان وإحيائه (28)، تأتي نعمة تسخير ما في الأرض وخلق السماوات السبع، وتختم ص 5 بـ(بكل شيء عليم) تمهيداً لحوار الملائكة عن العلم." },
+
+      { n: 30, p: 6, r: 2, t: "وَإِذْ قَالَ رَبُّكَ لِلْمَلَائِكَةِ إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً ۖ قَالُوا أَتَجْعَلُ فِيهَا مَن يُفْسِدُ فِيهَا وَيَسْفِكُ الدِّمَاءَ وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ ۖ قَالَ إِنِّي أَعْلَمُ مَا لَا تَعْلَمُونَ", end: "مَا لَا تَعْلَمُونَ", link: "بعد ذكر خلق الأرض في ختام ص 5، تبدأ ص 6 ببيان حكمة تعميرها واستخلاف آدم عليه السلام فيها." },
+      { n: 31, p: 6, r: 2, t: "وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى الْمَلَائِكَةِ فَقَالَ أَنبِئُونِي بِأَسْمَاءِ هَٰؤُلَاءِ إِن كُنتُمْ صَادِقِينَ", end: "إِن كُنتُمْ صَادِقِينَ", link: "إثبات عملي لقوله تعالى في آية 30 (إني أعلم ما لا تعلمون) بتعليم آدم الأسماء كلها." },
+      { n: 32, p: 6, r: 2, t: "قَالُوا سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا ۖ إِنَّكَ أَنتَ الْعَلِيمُ الْحَكِيمُ", end: "الْعَلِيمُ الْحَكِيمُ", link: "جواب الملائكة بالتسبيح والإقرار بعجزهم عن الجواب في آية 31." },
+      { n: 33, p: 6, r: 2, t: "قَالَ يَا آدَمُ أَنبِئْهُم بِأَسْمَائِهِمْ ۖ فَلَمَّا أَنبَأَهُم بِأَسْمَائِهِمْ قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّي أَعْلَمُ غَيْبَ السَّمَاوَاتِ وَالْأَرْضِ وَأَعْلَمُ مَا تُبْدُونَ وَمَا كُنتُمْ تَكْتُمُونَ", end: "وَمَا كُنتُمْ تَكْتُمُونَ", link: "بعد اعتراف الملائكة بالعجز (32)، أُمر آدم بإنبائهم ليظهر فضله وتتحقق الحكمة من استخلافه." },
+      { n: 34, p: 6, r: 2, t: "وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا إِبْلِيسَ أَبَىٰ وَاسْتَكْبَرَ وَكَانَ مِنَ الْكَافِرِينَ", end: "مِنَ الْكَافِرِينَ", link: "بعد ظهور فضل آدم بالعلم (33)، جاء التكريم العملي بأمر الملائكة بالسجود له، مع استثناء إبليس." },
+      { n: 35, p: 6, r: 2, t: "وَقُلْنَا يَا آدَمُ اسْكُنْ أَنتَ وَزَوْجُكَ الْجَنَّةَ وَكُلَا مِنْهَا رَغَدًا حَيْثُ شِئْتُمَا وَلَا تَقْرَبَا هَٰذِهِ الشَّجَرَةَ فَتَكُونَا مِنَ الظَّالِمِينَ", end: "مِنَ الظَّالِمِينَ", link: "استمراراً لتكريم آدم بعد السجود له (34): إسكان الجنة وإباحة خيراتها مع النهي عن شجرة واحدة." },
+      { n: 36, p: 6, r: 2, t: "فَأَزَلَّهُمَا الشَّيْطَانُ عَنْهَا فَأَخْرَجَهُمَا مِمَّا كَانَا فِيهِ ۖ وَقُلْنَا اهْبِطُوا بَعْضُكُمْ لِبَعْضٍ عَدُوٌّ ۖ وَلَكُمْ فِي الْأَرْضِ مُسْتَقَرٌّ وَمَتَاعٌ إِلَىٰ حِينٍ", end: "وَمَتَاعٌ إِلَىٰ حِينٍ", link: "وقوع المحذور من آية 35 بإغواء الشيطان، فصدر الأمر الأول بالهبوط مع بيان العداوة والاستقرار في الأرض." },
+      { n: 37, p: 6, r: 2, t: "فَتَلَقَّىٰ آدَمُ مِن رَّبِّهِ كَلِمَاتٍ فَتَابَ عَلَيْهِ ۚ إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ", end: "التَّوَّابُ الرَّحِيمُ", link: "لطف الله بآدم بعد الإخراج والهبوط (36) بتلقينه كلمات التوبة، وهي ختام ص 6." },
+
+      { n: 38, p: 7, r: 2, t: "قُلْنَا اهْبِطُوا مِنْهَا جَمِيعًا ۖ فَإِمَّا يَأْتِيَنَّكُم مِّنِّي هُدًى فَمَن تَبِعَ هُدَايَ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ", end: "وَلَا هُمْ يَحْزَنُونَ", link: "تبدأ ص 7 بتأكيد الهبوط الثاني (بدون واو) متضمناً منهاج الهداية والجزاء لمن اتبع الهدى." },
+      { n: 39, p: 7, r: 2, t: "وَالَّذِينَ كَفَرُوا وَكَذَّبُوا بِآيَاتِنَا أُولَٰئِكَ أَصْحَابُ النَّارِ ۖ هُمْ فِيهَا خَالِدُونَ", end: "هُمْ فِيهَا خَالِدُونَ", link: "مقابل جزاء المتبعين للهدى في آية 38، يُذكر جزاء المكذبين بالخلود في النار." },
+      { n: 40, p: 7, r: 2, t: "يَا بَنِي إِسْرَائِيلَ اذْكُرُوا نِعْمَتِيَ الَّتِي أَنْعَمْتُ عَلَيْكُمْ وَأَوْفُوا بِعَهْدِي أُوفِ بِعَهْدِكُمْ وَإِيَّايَ فَارْهَبُونِ", end: "وَإِيَّايَ فَارْهَبُونِ", link: "بعد قصة أبي البشر آدم وتقسيم الناس لمهتدين وكافرين، ينتقل الخطاب لأهل الكتاب (أول نداء لبني إسرائيل) بالوفاء بالعهد." },
+      { n: 41, p: 7, r: 2, t: "وَآمِنُوا بِمَا أَنزَلْتُ مُصَدِّقًا لِّمَا مَعَكُمْ وَلَا تَكُونُوا أَوَّلَ كَافِرٍ بِهِ ۖ وَلَا تَشْتَرُوا بِآيَاتِي ثَمَنًا قَلِيلًا وَإِيَّايَ فَاتَّقُونِ", end: "وَإِيَّايَ فَاتَّقُونِ", link: "بيان مضمون العهد المذكور في آية 40: الإيمان بالقرآن المصدق للتوراة وعدم كتمانه طلباً للدنيا." },
+      { n: 42, p: 7, r: 2, t: "وَلَا تَلْبِسُوا الْحَقَّ بِالْبَاطِلِ وَتَكْتُمُوا الْحَقَّ وَأَنتُمْ تَعْلَمُونَ", end: "وَأَنتُمْ تَعْلَمُونَ", link: "نهي ثانٍ بعد النهي عن بيع الآيات (41): عدم خلط الحق بالباطل وكتمان صفة النبي ﷺ." },
+      { n: 43, p: 7, r: 2, t: "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", end: "مَعَ الرَّاكِعِينَ", link: "بعد النهي عن الباطل والكتمان (41-42)، يأتي الأمر الإيجابي بالدخول في الإسلام وشرائعه العملية (نهاية الربع 2)." },
+      { n: 44, p: 7, r: 3, rubStart: true, t: "۞ أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ وَأَنتُمْ تَتْلُونَ الْكِتَابَ ۚ أَفَلَا تَعْقِلُونَ", end: "أَفَلَا تَعْقِلُونَ", link: "بداية الربع الثالث (۞): توبيخ أحبار بني إسرائيل الذين يأمرون بالخير ولا يعملون به، بعد أمرهم بالعمل في آية 43." },
+      { n: 45, p: 7, r: 3, t: "وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ", end: "إِلَّا عَلَى الْخَاشِعِينَ", link: "توجيههم لما يعينهم على ترك الكِبر والمخالفة (44): الاستعانة بالصبر والصلاة." },
+      { n: 46, p: 7, r: 3, t: "الَّذِينَ يَظُنُّونَ أَنَّهُم مُّلَاقُو رَبِّهِمْ وَأَنَّهُمْ إِلَيْهِ رَاجِعُونَ", end: "إِلَيْهِ رَاجِعُونَ", link: "تعريف لـ(الخاشعين) المذكورين في ختام آية 45: هم الموقنون بلقاء الله والرجوع إليه." },
+      { n: 47, p: 7, r: 3, t: "يَا بَنِي إِسْرَائِيلَ اذْكُرُوا نِعْمَتِيَ الَّتِي أَنْعَمْتُ عَلَيْكُمْ وَأَنِّي فَضَّلْتُكُمْ عَلَى الْعَالَمِينَ", end: "عَلَى الْعَالَمِينَ", link: "النداء الثاني لبني إسرائيل: يذكّرهم بالتفضيل السابق تمهيداً لتحذيرهم من يوم لا تنفع فيه الأنساب." },
+      { n: 48, p: 7, r: 3, t: "وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ", end: "وَلَا هُمْ يُنصَرُونَ", link: "تنبيههم إلى أن التفضيل (47) لا يغني عنهم يوم القيامة شيئاً، وهي ختام ص 7." },
+
+      { n: 49, p: 8, r: 3, t: "وَإِذْ نَجَّيْنَاكُم مِّنْ آلِ فِرْعَوْنَ يَسُومُونَكُمْ سُوءَ الْعَذَابِ يُذَبِّحُونَ أَبْنَاءَكُمْ وَيَسْتَحْيُونَ نِسَاءَكُمْ ۚ وَفِي ذَٰلِكُم بَلَاءٌ مِّن رَّبِّكُمْ عَظِيمٌ", end: "مِّن رَّبِّكُمْ عَظِيمٌ", link: "تبدأ ص 8 بتفصيل النعمة المجملة في ختام ص 7 (اذكروا نعمتي): وأولها النجاة من بطش فرعون." },
+      { n: 50, p: 8, r: 3, t: "وَإِذْ فَرَقْنَا بِكُمُ الْبَحْرَ فَأَنجَيْنَاكُمْ وَأَغْرَقْنَا آلَ فِرْعَوْنَ وَأَنتُمْ تَنظُرُونَ", end: "وَأَنتُمْ تَنظُرُونَ", link: "النعمة الثانية المرتبطة بالنجاة من فرعون (49): فلق البحر وإغراق العدو أمام أعينهم." },
+      { n: 51, p: 8, r: 3, t: "وَإِذْ وَاعَدْنَا مُوسَىٰ أَرْبَعِينَ لَيْلَةً ثُمَّ اتَّخَذْتُمُ الْعِجْلَ مِن بَعْدِهِ وَأَنتُمْ ظَالِمُونَ", end: "وَأَنتُمْ ظَالِمُونَ", link: "بعد النجاة بالبحر (50)، ذهب موسى لميقات ربه لتلقي التوراة فقابلوا النعمة بعبادة العجل." },
+      { n: 52, p: 8, r: 3, t: "ثُمَّ عَفَوْنَا عَنكُم مِّن بَعْدِ ذَٰلِكَ لَعَلَّكُمْ تَشْكُرُونَ", end: "لَعَلَّكُمْ تَشْكُرُونَ", link: "جاءت (ثم) للربط بذكر العفو الإلهي بعد جريمة اتخاذ العجل في آية 51." },
+      { n: 53, p: 8, r: 3, t: "وَإِذْ آتَيْنَا مُوسَى الْكِتَابَ وَالْفُرْقَانَ لَعَلَّكُمْ تَهْتَدُونَ", end: "لَعَلَّكُمْ تَهْتَدُونَ", link: "بعد العفو (52)، تذكيرهم بنعمة إيتاء التوراة (الكتاب والفرقان) لهدايتهم." },
+      { n: 54, p: 8, r: 3, t: "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِ يَا قَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم بِاتِّخَاذِكُمُ الْعِجْلَ فَتُوبُوا إِلَىٰ بَارِئِكُمْ فَاقْتُلُوا أَنفُسَكُمْ ذَٰلِكُمْ خَيْرٌ لَّكُمْ عِندَ بَارِئِكُمْ فَتَابَ عَلَيْكُمْ ۚ إِنَّهُ هُوَ التَّوَّابُ الرَّحِيمُ", end: "التَّوَّابُ الرَّحِيمُ", link: "بيان شرط التوبة الصعب الذي تمّ به العفو المذكور مجملاً في آية 52." },
+      { n: 55, p: 8, r: 3, t: "وَإِذْ قُلْتُمْ يَا مُوسَىٰ لَن نُّؤْمِنَ لَكَ حَتَّىٰ نَرَى اللَّهَ جَهْرَةً فَأَخَذَتْكُمُ الصَّاعِقَةُ وَأَنتُمْ تَنظُرُونَ", end: "وَأَنتُمْ تَنظُرُونَ", link: "بعد توبتهم من العجل (54)، وقعوا في تجاوز جديد بطلب رؤية الله جهرة فأخذتهم الصاعقة." },
+      { n: 56, p: 8, r: 3, t: "ثُمَّ بَعَثْنَاكُم مِّن بَعْدِ مَوْتِكُمْ لَعَلَّكُمْ تَشْكُرُونَ", end: "لَعَلَّكُمْ تَشْكُرُونَ", link: "الربط بـ(ثم) كآية 52: بعد موتهم بالصاعقة (55) أحياهم الله لعلهم يشكرون." },
+      { n: 57, p: 8, r: 3, t: "وَظَلَّلْنَا عَلَيْكُمُ الْغَمَامَ وَأَنزَلْنَا عَلَيْكُمُ الْمَنَّ وَالسَّلْوَىٰ ۖ كُلُوا مِن طَيِّبَاتِ مَا رَزَقْنَاكُمْ ۖ وَمَا ظَلَمُونَا وَلَٰكِن كَانُوا أَنفُسَهُمْ يَظْلِمُونَ", end: "أَنفُسَهُمْ يَظْلِمُونَ", link: "بعد البعث في التيه (56)، تذكيرهم بنعمتي الظلال والطعام في الصحراء، وهي ختام ص 8." },
+
+      { n: 58, p: 9, r: 3, t: "وَإِذْ قُلْنَا ادْخُلُوا هَٰذِهِ الْقَرْيَةَ فَكُلُوا مِنْهَا حَيْثُ شِئْتُمْ رَغَدًا وَادْخُلُوا الْبَابَ سُجَّدًا وَقُولُوا حِطَّةٌ نَّغْفِرْ لَكُمْ خَطَايَاكُمْ ۚ وَسَنَزِيدُ الْمُحْسِنِينَ", end: "وَسَنَزِيدُ الْمُحْسِنِينَ", link: "بعد الرزق في الصحراء (ختام ص 8)، تبدأ ص 9 بدخول القرية والأمر بشكر النعمة سجوداً واستغفاراً." },
+      { n: 59, p: 9, r: 3, t: "فَبَدَّلَ الَّذِينَ ظَلَمُوا قَوْلًا غَيْرَ الَّذِي قِيلَ لَهُمْ فَأَنزَلْنَا عَلَى الَّذِينَ ظَلَمُوا رِجْزًا مِّنَ السَّمَاءِ بِمَا كَانُوا يَفْسُقُونَ", end: "بِمَا كَانُوا يَفْسُقُونَ", link: "مخالفة الأمر المذكور في آية 58 بتبديل القول، فنزل عليهم العذاب (وهي نهاية الربع الثالث)." },
+      { n: 60, p: 9, r: 4, rubStart: true, t: "۞ وَإِذِ اسْتَسْقَىٰ مُوسَىٰ لِقَوْمِهِ فَقُلْنَا اضْرِب بِّعَصَاكَ الْحَجَرَ ۖ فَانفَجَرَتْ مِنْهُ اثْنَتَا عَشْرَةَ عَيْنًا ۖ قَدْ عَلِمَ كُلُّ أُنَاسٍ مَّشْرَبَهُمْ ۖ كُلُوا وَاشْرَبُوا مِن رِّزْقِ اللَّهِ وَلَا تَعْثَوْا فِي الْأَرْضِ مُفْسِدِينَ", end: "فِي الْأَرْضِ مُفْسِدِينَ", link: "بداية الربع الرابع (۞): بعد نعمة الطعام (المن والسلوى) يأتي تذكير بنعمة الشراب بتفجير اثنتي عشرة عيناً." },
+      { n: 61, p: 9, r: 4, t: "وَإِذْ قُلْتُمْ يَا مُوسَىٰ لَن نَّصْبِرَ عَلَىٰ طَعَامٍ وَاحِدٍ فَادْعُ لَنَا رَبَّكَ يُخْرِجْ لَنَا مِمَّا تُنبِتُ الْأَرْضُ مِن بَقْلِهَا وَقِثَّائِهَا وَفُومِهَا وَعَدَسِهَا وَبَصَلِهَا ۖ قَالَ أَتَسْتَبْدِلُونَ الَّذِي هُوَ أَدْنَىٰ بِالَّذِي هُوَ خَيْرٌ ۚ اهْبِطُوا مِصْرًا فَإِنَّ لَكُم مَّا سَأَلْتُمْ ۗ وَضُرِبَتْ عَلَيْهِمُ الذِّلَّةُ وَالْمَسْكَنَةُ وَبَاءُوا بِغَضَبٍ مِّنَ اللَّهِ ۗ ذَٰلِكَ بِأَنَّهُمْ كَانُوا يَكْفُرُونَ بِآيَاتِ اللَّهِ وَيَقْتُلُونَ النَّبِيِّينَ بِغَيْرِ الْحَقِّ ۗ ذَٰلِكَ بِمَا عَصَوا وَّكَانُوا يَعْتَدُونَ", end: "وَكَانُوا يَعْتَدُونَ", link: "الربط المباشر مع آية 60: أُمروا أن يأكلوا ويشربوا من رزق الله ولا يفسدوا، فبطروا وطلبوا البقل والعدس، وختمت ص 9 بغضب الله عليهم." },
+
+      { n: 62, p: 10, r: 4, t: "إِنَّ الَّذِينَ آمَنُوا وَالَّذِينَ هَادُوا وَالنَّصَارَىٰ وَالصَّابِئِينَ مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ وَعَمِلَ صَالِحًا فَلَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ", end: "وَلَا هُمْ يَحْزَنُونَ", link: "بعد ذكر غضب الله على العصاة في ختام ص 9، تبدأ ص 10 ببيان قاعدة العدل الإلهي وأن النجاة بالإيمان والعمل الصالح." },
+      { n: 63, p: 10, r: 4, t: "وَإِذْ أَخَذْنَا مِيثَاقَكُمْ وَرَفَعْنَا فَوْقَكُمُ الطُّورَ خُذُوا مَا آتَيْنَاكُم بِقُوَّةٍ وَاذْكُرُوا مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ", end: "لَعَلَّكُمْ تَتَّقُونَ", link: "العودة إلى سياق تذكير بني إسرائيل بالمواثيق: رفع جبل الطور فوقهم لأخذ الميثاق بالتوراة." },
+      { n: 64, p: 10, r: 4, t: "ثُمَّ تَوَلَّيْتُم مِّن بَعْدِ ذَٰلِكَ ۖ فَلَوْلَا فَضْلُ اللَّهِ عَلَيْكُمْ وَرَحْمَتُهُ لَكُنتُم مِّنَ الْخَاسِرِينَ", end: "مِّنَ الْخَاسِرِينَ", link: "رد فعلهم بعد ذلك الميثاق المهيب (63): الإعراض والتولي، ولولا رحمة الله لهلكوا." },
+      { n: 65, p: 10, r: 4, t: "وَلَقَدْ عَلِمْتُمُ الَّذِينَ اعْتَدَوْا مِنكُمْ فِي السَّبْتِ فَقُلْنَا لَهُمْ كُونُوا قِرَدَةً خَاسِئِينَ", end: "خَاسِئِينَ", link: "مثال عملي على نقض الميثاق والاعتداء المذكورين في 63-64: قصة أصحاب السبت." },
+      { n: 66, p: 10, r: 4, t: "فَجَعَلْنَاهَا نَكَالًا لِّمَا بَيْنَ يَدَيْهَا وَمَا خَلْفَهَا وَمَوْعِظَةً لِّلْمُتَّقِينَ", end: "وَمَوْعِظَةً لِّلْمُتَّقِينَ", link: "تعقيب على عقوبة المسخ في آية 65 بأنها عبرة للحاضرين واللاحقين." },
+      { n: 67, p: 10, r: 4, t: "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِ إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تَذْبَحُوا بَقَرَةً ۖ قَالُوا أَتَتَّخِذُنَا هُزُوًا ۖ قَالَ أَعُوذُ بِاللَّهِ أَنْ أَكُونَ مِنَ الْجَاهِلِينَ", end: "مِنَ الْجَاهِلِينَ", link: "الانتقال من قصة أصحاب السبت إلى قصة البقرة (التي سُميت السورة بها) لبيان تعنتهم في تنفيذ الأوامر." },
+      { n: 68, p: 10, r: 4, t: "قَالُوا ادْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا مَا هِيَ ۚ قَالَ إِنَّهُ يَقُولُ إِنَّهَا بَقَرَةٌ لَّا فَارِضٌ وَلَا بِكْرٌ عَوَانٌ بَيْنَ ذَٰلِكَ ۖ فَافْعَلُوا مَا تُؤْمَرُونَ", end: "مَا تُؤْمَرُونَ", link: "السؤال الأول في قصة البقرة (ما هي؟): فبيّن لهم سنّها، وأمرهم بالمبادرة للتنفيذ." },
+      { n: 69, p: 10, r: 4, t: "قَالُوا ادْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا مَا لَوْنُهَا ۚ قَالَ إِنَّهُ يَقُولُ إِنَّهَا بَقَرَةٌ صَفْرَاءُ فَاقِعٌ لَّوْنُهَا تَسُرُّ النَّاظِرِينَ", end: "تَسُرُّ النَّاظِرِينَ", link: "السؤال الثاني تشديداً على أنفسهم بعد السن (68): السؤال عن اللون، وهي ختام ص 10." },
+
+      { n: 70, p: 11, r: 4, t: "قَالُوا ادْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا مَا هِيَ إِنَّ الْبَقَرَ تَشَابَهَ عَلَيْنَا وَإِنَّا إِن شَاءَ اللَّهُ لَمُهْتَدُونَ", end: "لَمُهْتَدُونَ", link: "تبدأ ص 11 بالسؤال الثالث في القصة (ما هي؟ — عن صفتها وعملها) بعد السن واللون في ص 10." },
+      { n: 71, p: 11, r: 4, t: "قَالَ إِنَّهُ يَقُولُ إِنَّهَا بَقَرَةٌ لَّا ذَلُولٌ تُثِيرُ الْأَرْضَ وَلَا تَسْقِي الْحَرْثَ مُسَلَّمَةٌ لَّا شِيَةَ فِيهَا ۚ قَالُوا الْآنَ جِئْتَ بِالْحَقِّ ۚ فَذَبَحُوهَا وَمَا كَادُوا يَفْعَلُونَ", end: "وَمَا كَادُوا يَفْعَلُونَ", link: "الجواب عن السؤال الثالث (70) ببيان أوصافها الدقيقة، ثم ذبحوها بعد لأيٍ وكلفة." },
+      { n: 72, p: 11, r: 4, t: "وَإِذْ قَتَلْتُمْ نَفْسًا فَادَّارَأْتُمْ فِيهَا ۖ وَاللَّهُ مُخْرِجٌ مَّا كُنتُمْ تَكْتُمُونَ", end: "مَّا كُنتُمْ تَكْتُمُونَ", link: "كشف السبب الأصلي للأمر بذبح البقرة (67-71): جريمة قتل تنازعوا فيها فأظهر الله الحقيقة." },
+      { n: 73, p: 11, r: 4, t: "فَقُلْنَا اضْرِبُوهُ بِبَعْضِهَا ۚ كَذَٰلِكَ يُحْيِي اللَّهُ الْمَوْتَىٰ وَيُرِيكُمْ آيَاتِهِ لَعَلَّكُمْ تَعْقِلُونَ", end: "لَعَلَّكُمْ تَعْقِلُونَ", link: "ربط القتيل (72) بالبقرة المذبوحة (71): ضربه ببعضها ليحيا ويخبر عن قاتله، دليلاً على البعث." },
+      { n: 74, p: 11, r: 4, t: "ثُمَّ قَسَتْ قُلُوبُكُم مِّن بَعْدِ ذَٰلِكَ فَهِيَ كَالْحِجَارَةِ أَوْ أَشَدُّ قَسْوَةً ۚ وَإِنَّ مِنَ الْحِجَارَةِ لَمَا يَتَفَجَّرُ مِنْهُ الْأَنْهَارُ ۚ وَإِنَّ مِنْهَا لَمَا يَشَّقَّقُ فَيَخْرُجُ مِنْهُ الْمَاءُ ۚ وَإِنَّ مِنْهَا لَمَا يَهْبِطُ مِنْ خَشْيَةِ اللَّهِ ۗ وَمَا اللَّهُ بِغَافِلٍ عَمَّا تَعْمَلُونَ", end: "عَمَّا تَعْمَلُونَ", link: "رغم رؤية معجزة إحياء الموتى (73)، قست قلوبهم كالحجارة أو أشد (نهاية الربع 4 والحزب الأول، وتخاطبهم بـ«تعملون»)." },
+      { n: 75, p: 11, r: 5, rubStart: true, t: "۞ أَفَتَطْمَعُونَ أَن يُؤْمِنُوا لَكُمْ وَقَدْ كَانَ فَرِيقٌ مِّنْهُمْ يَسْمَعُونَ كَلَامَ اللَّهِ ثُمَّ يُحَرِّفُونَهُ مِن بَعْدِ مَا عَقَلُوهُ وَهُمْ يَعْلَمُونَ", end: "وَهُمْ يَعْلَمُونَ", link: "بداية الربع الخامس والحزب الثاني (۞): التفاتٌ لخطاب المؤمنين بعد بيان قسوة قلوب بني إسرائيل (74): لا تطمعوا في إيمانهم وهم يحرفون التوراة." },
+      { n: 76, p: 11, r: 5, t: "وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَا بَعْضُهُمْ إِلَىٰ بَعْضٍ قَالُوا أَتُحَدِّثُونَهُم بِمَا فَتَحَ اللَّهُ عَلَيْكُمْ لِيُحَاجُّوكُم بِهِ عِندَ رَبِّكُمْ ۚ أَفَلَا تَعْقِلُونَ", end: "أَفَلَا تَعْقِلُونَ", link: "كشف نفاق يهود المدينة عند لقائهم المؤمنين وتلاومهم في الخفاء، وهي ختام ص 11." },
+
+      { n: 77, p: 12, r: 5, t: "أَوَلَا يَعْلَمُونَ أَنَّ اللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ", end: "وَمَا يُعْلِنُونَ", link: "تبدأ ص 12 بالرد المباشر على تآمرهم السري المذكور في ختام ص 11 (آية 76): الله يعلم ما يسرّون وما يعلنون." },
+      { n: 78, p: 12, r: 5, t: "وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ وَإِنْ هُمْ إِلَّا يَظُنُّونَ", end: "إِلَّا يَظُنُّونَ", link: "تقسيمهم بعد ذكر الأحبار المحرّفين: فهؤلاء عوامّهم الجهلاء لا يقرؤون التوراة ولا يفقهونها إلا أوهاماً." },
+      { n: 79, p: 12, r: 5, t: "فَوَيْلٌ لِّلَّذِينَ يَكْتُبُونَ الْكِتَابَ بِأَيْدِيهِمْ ثُمَّ يَقُولُونَ هَٰذَا مِنْ عِندِ اللَّهِ لِيَشْتَرُوا بِهِ ثَمَنًا قَلِيلًا ۖ فَوَيْلٌ لَّهُم مِّمَّا كَتَبَتْ أَيْدِيهِمْ وَوَيْلٌ لَّهُم مِّمَّا يَكْسِبُونَ", end: "مِّمَّا يَكْسِبُونَ", link: "العودة لوعيد الأحبار الذين أضلّوا العوام (78) بتحريفهم وكتابتهم الباطل بأيديهم." },
+      { n: 80, p: 12, r: 5, t: "وَقَالُوا لَن تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَّعْدُودَةً ۚ قُلْ أَتَّخَذْتُمْ عِندَ اللَّهِ عَهْدًا فَلَن يُخْلِفَ اللَّهُ عَهْدَهُ ۖ أَمْ تَقُولُونَ عَلَى اللَّهِ مَا لَا تَعْلَمُونَ", end: "مَا لَا تَعْلَمُونَ", link: "كشف دعواهم الباطلة في النجاة من النار رغم جرائم التحريف المذكورة في آية 79." },
+      { n: 81, p: 12, r: 5, t: "بَلَىٰ مَن كَسَبَ سَيِّئَةً وَأَحَاطَتْ بِهِ خَطِيئَتُهُ فَأُولَٰئِكَ أَصْحَابُ النَّارِ ۖ هُمْ فِيهَا خَالِدُونَ", end: "هُمْ فِيهَا خَالِدُونَ", link: "إبطال دعوى الأيام المعدودة (80) بـ(بلى): من أحاطت به خطيئته (الشرك) فهو خالد في النار." },
+      { n: 82, p: 12, r: 5, t: "وَالَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ أُولَٰئِكَ أَصْحَابُ الْجَنَّةِ ۖ هُمْ فِيهَا خَالِدُونَ", end: "هُمْ فِيهَا خَالِدُونَ", link: "المقابلة القرآنية المعتادة: بعد أصحاب النار (81) يُذكر أصحاب الجنة وملازمتهم للخلود فيها." },
+      { n: 83, p: 12, r: 5, t: "وَإِذْ أَخَذْنَا مِيثَاقَ بَنِي إِسْرَائِيلَ لَا تَعْبُدُونَ إِلَّا اللَّهَ وَبِالْوَالِدَيْنِ إِحْسَانًا وَذِي الْقُرْبَىٰ وَالْيَتَامَىٰ وَالْمَسَاكِينِ وَقُولُوا لِلنَّاسِ حُسْنًا وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ ثُمَّ تَوَلَّيْتُمْ إِلَّا قَلِيلًا مِّنكُمْ وَأَنتُم مُّعْرِضُونَ", end: "وَأَنتُم مُّعْرِضُونَ", link: "تذكير بميثاق التوحيد والأخلاق الذي نقضوه، وهي ختام ص 12 بلفظ (وأنتم معرضون)." },
+
+      { n: 84, p: 13, r: 5, t: "وَإِذْ أَخَذْنَا مِيثَاقَكُمْ لَا تَسْفِكُونَ دِمَاءَكُمْ وَلَا تُخْرِجُونَ أَنفُسَكُم مِّن دِيَارِكُمْ ثُمَّ أَقْرَرْتُمْ وَأَنتُمْ تَشْهَدُونَ", end: "وَأَنتُمْ تَشْهَدُونَ", link: "تبدأ ص 13 بالميثاق الثاني المتصل بميثاق ص 12 (آية 83): ميثاق حرمة الدماء والديار." },
+      { n: 85, p: 13, r: 5, t: "ثُمَّ أَنتُمْ هَٰؤُلَاءِ تَقْتُلُونَ أَنفُسَكُمْ وَتُخْرِجُونَ فَرِيقًا مِّنكُم مِّن دِيَارِهِمْ تَظَاهَرُونَ عَلَيْهِم بِالْإِثْمِ وَالْعُدْوَانِ وَإِن يَأْتُوكُمْ أُسَارَىٰ تُفَادُوهُمْ وَهُوَ مُحَرَّمٌ عَلَيْكُمْ إِخْرَاجُهُمْ ۚ أَفَتُؤْمِنُونَ بِبَعْضِ الْكِتَابِ وَتَكْفُرُونَ بِبَعْضٍ ۚ فَمَا جَزَاءُ مَن يَفْعَلُ ذَٰلِكَ مِنكُمْ إِلَّا خِزْيٌ فِي الْحَيَاةِ الدُّنْيَا ۖ وَيَوْمَ الْقِيَامَةِ يُرَدُّونَ إِلَىٰ أَشَدِّ الْعَذَابِ ۗ وَمَا اللَّهُ بِغَافِلٍ عَمَّا تَعْمَلُونَ", end: "عَمَّا تَعْمَلُونَ", link: "فضح نقضهم العملي لميثاق آية 84 بالقتل والإخراج مع تفادية الأسرى (إيمان ببعض الكتاب وكفر ببعض)." },
+      { n: 86, p: 13, r: 5, t: "أُولَٰئِكَ الَّذِينَ اشْتَرَوُا الْحَيَاةَ الدُّنْيَا بِالْآخِرَةِ ۖ فَلَا يُخَفَّفُ عَنْهُمُ الْعَذَابُ وَلَا هُمْ يُنصَرُونَ", end: "وَلَا هُمْ يُنصَرُونَ", link: "تعليل هذا السلوك المتناقض في آية 85: إيثار الدنيا على الآخرة، فاستحقوا ألا يُخفف عنهم العذاب." },
+      { n: 87, p: 13, r: 5, t: "وَلَقَدْ آتَيْنَا مُوسَى الْكِتَابَ وَقَفَّيْنَا مِن بَعْدِهِ بِالرُّسُلِ ۖ وَآتَيْنَا عِيسَى ابْنَ مَرْيَمَ الْبَيِّنَاتِ وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ ۗ أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَىٰ أَنفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ", end: "وَفَرِيقًا تَقْتُلُونَ", link: "تذكير بتتابع الرسل من موسى إلى عيسى ومقابلة بني إسرائيل لهم بالتكذيب والقتل." },
+      { n: 88, p: 13, r: 5, t: "وَقَالُوا قُلُوبُنَا غُلْفٌ ۚ بَل لَّعَنَهُمُ اللَّهُ بِكُفْرِهِمْ فَقَلِيلًا مَّا يُؤْمِنُونَ", end: "فَقَلِيلًا مَّا يُؤْمِنُونَ", link: "عذرهم الواهي لتكذيب الرسل (87): قلوبنا مغلقة لا تفهم، فردّ الله بلعنهم بكفرهم (ختام ص 13)." },
+
+      { n: 89, p: 14, r: 5, t: "وَلَمَّا جَاءَهُمْ كِتَابٌ مِّنْ عِندِ اللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ وَكَانُوا مِن قَبْلُ يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا فَلَمَّا جَاءَهُم مَّا عَرَفُوا كَفَرُوا بِهِ ۚ فَلَعْنَةُ اللَّهِ عَلَى الْكَافِرِينَ", end: "عَلَى الْكَافِرِينَ", link: "تبدأ ص 14 ببيان سبب اللعنة المذكورة في ختام ص 13 (آية 88): كفرهم بالقرآن والنبي ﷺ بعد معرفتهم به." },
+      { n: 90, p: 14, r: 5, t: "بِئْسَمَا اشْتَرَوْا بِهِ أَنفُسَهُمْ أَن يَكْفُرُوا بِمَا أَنزَلَ اللَّهُ بَغْيًا أَن يُنَزِّلَ اللَّهُ مِن فَضْلِهِ عَلَىٰ مَن يَشَاءُ مِنْ عِبَادِهِ ۖ فَبَاءُوا بِغَضَبٍ عَلَىٰ غَضَبٍ ۚ وَلِلْكَافِرِينَ عَذَابٌ مُّهِينٌ", end: "عَذَابٌ مُّهِينٌ", link: "كشف الباعث النفسي لكفرهم المذكور في آية 89: البغي والحسد على نزول الوحي على نبي من العرب." },
+      { n: 91, p: 14, r: 5, t: "وَإِذَا قِيلَ لَهُمْ آمِنُوا بِمَا أَنزَلَ اللَّهُ قَالُوا نُؤْمِنُ بِمَا أُنزِلَ عَلَيْنَا وَيَكْفُرُونَ بِمَا وَرَاءَهُ وَهُوَ الْحَقُّ مُصَدِّقًا لِّمَا مَعَهُمْ ۗ قُلْ فَلِمَ تَقْتُلُونَ أَنبِيَاءَ اللَّهِ مِن قَبْلُ إِن كُنتُم مُّؤْمِنِينَ", end: "إِن كُنتُم مُّؤْمِنِينَ", link: "إقامة الحجة عليهم عند امتناعهم عن الإيمان بالقرآن بدعوى الإيمان بالتوراة: لو آمنتم بها لما قتلتم أنبياءكم (نهاية الربع 5)." },
+      { n: 92, p: 14, r: 6, rubStart: true, t: "۞ وَلَقَدْ جَاءَكُم مُّوسَىٰ بِالْبَيِّنَاتِ ثُمَّ اتَّخَذْتُمُ الْعِجْلَ مِن بَعْدِهِ وَأَنتُمْ ظَالِمُونَ", end: "وَأَنتُمْ ظَالِمُونَ", link: "بداية الربع السادس (۞): دليل إضافي يبطل دعواهم في آية 91 (نؤمن بما أنزل علينا): حتى موسى نفسه عصيتموه باتخاذ العجل!" },
+      { n: 93, p: 14, r: 6, t: "وَإِذْ أَخَذْنَا مِيثَاقَكُمْ وَرَفَعْنَا فَوْقَكُمُ الطُّورَ خُذُوا مَا آتَيْنَاكُم بِقُوَّةٍ وَاسْمَعُوا ۖ قَالُوا سَمِعْنَا وَعَصَيْنَا وَأُشْرِبُوا فِي قُلُوبِهِمُ الْعِجْلَ بِكُفْرِهِمْ ۚ قُلْ بِئْسَمَا يَأْمُرُكُم بِهِ إِيمَانُكُمْ إِن كُنتُم مُّؤْمِنِينَ", end: "إِن كُنتُم مُّؤْمِنِينَ", link: "تكملة إبطال دعوى إيمانهم بالتوراة (ختام ص 14): حتى عند رفع الطور قالوا سمعنا وعصينا." },
+
+      { n: 94, p: 15, r: 6, t: "قُلْ إِن كَانَتْ لَكُمُ الدَّارُ الْآخِرَةُ عِندَ اللَّهِ خَالِصَةً مِّن دُونِ النَّاسِ فَتَمَنَّوُا الْمَوْتَ إِن كُنتُمْ صَادِقِينَ", end: "إِن كُنتُمْ صَادِقِينَ", link: "تبدأ ص 15 بمباهلة وتحدٍّ لادعائهم الإيمان في ختام ص 14 (إن كنتم مؤمنين): تمنّوا الموت إن كنتم صادقين." },
+      { n: 95, p: 15, r: 6, t: "وَلَن يَتَمَنَّوْهُ أَبَدًا بِمَا قَدَّمَتْ أَيْدِيهِمْ ۗ وَاللَّهُ عَلِيمٌ بِالظَّالِمِينَ", end: "عَلِيمٌ بِالظَّالِمِينَ", link: "نتيجة التحدي في آية 94: الجزم بأنهم لن يتمنوا الموت أبداً لعلمهم بسوء أعمالهم." },
+      { n: 96, p: 15, r: 6, t: "وَلَتَجِدَنَّهُمْ أَحْرَصَ النَّاسِ عَلَىٰ حَيَاةٍ وَمِنَ الَّذِينَ أَشْرَكُوا ۚ يَوَدُّ أَحَدُهُمْ لَوْ يُعَمَّرُ أَلْفَ سَنَةٍ وَمَا هُوَ بِمُزَحْزِحِهِ مِنَ الْعَذَابِ أَن يُعَمَّرَ ۗ وَاللَّهُ بَصِيرٌ بِمَا يَعْمَلُونَ", end: "بِمَا يَعْمَلُونَ", link: "تأكيد نقيض تمني الموت (94-95): بل هم أحرص الناس على أي حياة كانت، ولو عمّروا ألف سنة." },
+      { n: 97, p: 15, r: 6, t: "قُلْ مَن كَانَ عَدُوًّا لِّجِبْرِيلَ فَإِنَّهُ نَزَّلَهُ عَلَىٰ قَلْبِكَ بِإِذْنِ اللَّهِ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ وَهُدًى وَبُشْرَىٰ لِلْمُؤْمِنِينَ", end: "وَبُشْرَىٰ لِلْمُؤْمِنِينَ", link: "الرد على حجة أخرى لليهود في رفض القرآن وهي معاداتهم لجبريل عليه السلام." },
+      { n: 98, p: 15, r: 6, t: "مَن كَانَ عَدُوًّا لِّلَّهِ وَمَلَائِكَتِهِ وَرُسُلِهِ وَجِبْرِيلَ وَمِيكَالَ فَإِنَّ اللَّهَ عَدُوٌّ لِّلْكَافِرِينَ", end: "عَدُوٌّ لِّلْكَافِرِينَ", link: "تعميم الحكم بعد ذكر جبريل في آية 97: من عادى مَلَكاً من الملائكة فقد عادى الله وجميع رسله." },
+      { n: 99, p: 15, r: 6, t: "وَلَقَدْ أَنزَلْنَا إِلَيْكَ آيَاتٍ بَيِّنَاتٍ ۖ وَمَا يَكْفُرُ بِهَا إِلَّا الْفَاسِقُونَ", end: "إِلَّا الْفَاسِقُونَ", link: "بعد بيان أن جبريل نزّل القرآن بإذن الله (97)، يؤكد وضوح آياته وأن منكرها فاسق." },
+      { n: 100, p: 15, r: 6, t: "أَوَكُلَّمَا عَاهَدُوا عَهْدًا نَّبَذَهُ فَرِيقٌ مِّنْهُم ۚ بَلْ أَكْثَرُهُمْ لَا يُؤْمِنُونَ", end: "لَا يُؤْمِنُونَ", link: "بيان وصف (الفاسقين) في آية 99: دأبهم الدائم نقض العهود." },
+      { n: 101, p: 15, r: 6, t: "وَلَمَّا جَاءَهُمْ رَسُولٌ مِّنْ عِندِ اللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ نَبَذَ فَرِيقٌ مِّنَ الَّذِينَ أُوتُوا الْكِتَابَ كِتَابَ اللَّهِ وَرَاءَ ظُهُورِهِمْ كَأَنَّهُمْ لَا يَعْلَمُونَ", end: "كَأَنَّهُمْ لَا يَعْلَمُونَ", link: "الربط بلفظ (نبذ): كما نبذوا العهود (100) نبذوا كتاب الله وراء ظهورهم عند مجيء الرسول ﷺ (ختام ص 15)." },
+
+      { n: 102, p: 16, r: 6, t: "وَاتَّبَعُوا مَا تَتْلُو الشَّيَاطِينُ عَلَىٰ مُلْكِ سُلَيْمَانَ ۖ وَمَا كَفَرَ سُلَيْمَانُ وَلَٰكِنَّ الشَّيَاطِينَ كَفَرُوا يُعَلِّمُونَ النَّاسَ السِّحْرَ وَمَا أُنزِلَ عَلَى الْمَلَكَيْنِ بِبَابِلَ هَارُوتَ وَمَارُوتَ ۚ وَمَا يُعَلِّمَانِ مِنْ أَحَدٍ حَتَّىٰ يَقُولَا إِنَّمَا نَحْنُ فِتْنَةٌ فَلَا تَكْفُرْ ۖ فَيَتَعَلَّمُونَ مِنْهُمَا مَا يُفَرِّقُونَ بِهِ بَيْنَ الْمَرْءِ وَزَوْجِهِ ۚ وَمَا هُم بِضَارِّينَ بِهِ مِنْ أَحَدٍ إِلَّا بِإِذْنِ اللَّهِ ۚ وَيَتَعَلَّمُونَ مَا يَضُرُّهُمْ وَلَا يَنفَعُهُمْ ۚ وَلَقَدْ عَلِمُوا لَمَنِ اشْتَرَاهُ مَا لَهُ فِي الْآخِرَةِ مِنْ خَلَاقٍ ۚ وَلَبِئْسَ مَا شَرَوْا بِهِ أَنفُسَهُمْ ۚ لَوْ كَانُوا يَعْلَمُونَ", end: "لَوْ كَانُوا يَعْلَمُونَ", link: "بعد نبذهم كتاب الله في ختام ص 15 (آية 101)، تبدأ ص 16 ببيان البديل الفاسد الذي اتبعوه وهو السحر." },
+      { n: 103, p: 16, r: 6, t: "وَلَوْ أَنَّهُمْ آمَنُوا وَاتَّقَوْا لَمَثُوبَةٌ مِّنْ عِندِ اللَّهِ خَيْرٌ ۖ لَّوْ كَانُوا يَعْلَمُونَ", end: "لَّوْ كَانُوا يَعْلَمُونَ", link: "مقابلة لخاتمة آية 102 (لبئس ما شروا... لو كانوا يعلمون): لو آمنوا لكان ثواب الله خيراً، وتنتهي بنفس الفاصلة." },
+      { n: 104, p: 16, r: 6, t: "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَقُولُوا رَاعِنَا وَقُولُوا انظُرْنَا وَاسْمَعُوا ۗ وَلِلْكَافِرِينَ عَذَابٌ أَلِيمٌ", end: "عَذَابٌ أَلِيمٌ", link: "بعد التحذير من دسائس اليهود، يأتي أول نداء في المصحف بـ(يا أيها الذين آمنوا) لحمايتهم من التورية الخبيثة لليهود في لفظ (راعنا)." },
+      { n: 105, p: 16, r: 6, t: "مَّا يَوَدُّ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ وَلَا الْمُشْرِكِينَ أَن يُنَزَّلَ عَلَيْكُم مِّنْ خَيْرٍ مِّن رَّبِّكُمْ ۗ وَاللَّهُ يَخْتَصُّ بِرَحْمَتِهِ مَن يَشَاءُ ۚ وَاللَّهُ ذُو الْفَضْلِ الْعَظِيمِ", end: "ذُو الْفَضْلِ الْعَظِيمِ", link: "توضيح حسد أهل الكتاب والمشركين للمؤمنين (ختام ص 16 وآخر الربع 6)." },
+
+      { n: 106, p: 17, r: 7, rubStart: true, t: "۞ مَا نَنسَخْ مِنْ آيَةٍ أَوْ نُنسِهَا نَأْتِ بِخَيْرٍ مِّنْهَا أَوْ مِثْلِهَا ۗ أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", end: "عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", link: "بداية الربع السابع (۞) وص 17: ردّ على طعن اليهود والمشركين في نسخ بعض الأحكام والآيات." },
+      { n: 107, p: 17, r: 7, t: "أَلَمْ تَعْلَمْ أَنَّ اللَّهَ لَهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ ۗ وَمَا لَكُم مِّن دُونِ اللَّهِ مِن وَلِيٍّ وَلَا نَصِيرٍ", end: "وَلَا نَصِيرٍ", link: "تعزيز للاستفهام التقريري في آية 106 (ألم تعلم): الذي له الملك المطلق يشرّع وينسخ ما يشاء." },
+      { n: 108, p: 17, r: 7, t: "أَمْ تُرِيدُونَ أَن تَسْأَلُوا رَسُولَكُمْ كَمَا سُئِلَ مُوسَىٰ مِن قَبْلُ ۗ وَمَن يَتَبَدَّلِ الْكُفْرَ بِالْإِيمَانِ فَقَدْ ضَلَّ سَوَاءَ السَّبِيلِ", end: "سَوَاءَ السَّبِيلِ", link: "تحذير المؤمنين من كثرة الأسئلة التعنتية حول النسخ كما فعل بنو إسرائيل مع موسى." },
+      { n: 109, p: 17, r: 7, t: "وَدَّ كَثِيرٌ مِّنْ أَهْلِ الْكِتَابِ لَوْ يَرُدُّونَكُم مِّن بَعْدِ إِيمَانِكُمْ كُفَّارًا حَسَدًا مِّنْ عِندِ أَنفُسِهِم مِّن بَعْدِ مَا تَبَيَّنَ لَهُمُ الْحَقُّ ۖ فَاعْفُوا وَاصْفَحُوا حَتَّىٰ يَأْتِيَ اللَّهُ بِأَمْرِهِ ۗ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", end: "عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", link: "كشف غاية أهل الكتاب من إثارة الشبهات (106-108): ردّكم عن دينكم حسداً، والأمر بالعفو والصفح." },
+      { n: 110, p: 17, r: 7, t: "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ ۚ وَمَا تُقَدِّمُوا لِأَنفُسِكُم مِّنْ خَيْرٍ تَجِدُوهُ عِندَ اللَّهِ ۗ إِنَّ اللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ", end: "بِمَا تَعْمَلُونَ بَصِيرٌ", link: "توجيه المؤمنين بعد الأمر بالصفح (109) إلى الانشغال بالصلاة والزكاة وعمل الخير." },
+      { n: 111, p: 17, r: 7, t: "وَقَالُوا لَن يَدْخُلَ الْجَنَّةَ إِلَّا مَن كَانَ هُودًا أَوْ نَصَارَىٰ ۗ تِلْكَ أَمَانِيُّهُمْ ۗ قُلْ هَاتُوا بُرْهَانَكُمْ إِن كُنتُمْ صَادِقِينَ", end: "إِن كُنتُمْ صَادِقِينَ", link: "مقابلة عمل المؤمنين الصالح (110) بأماني أهل الكتاب الفارغة باحتكار الجنة." },
+      { n: 112, p: 17, r: 7, t: "بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ وَهُوَ مُحْسِنٌ فَلَهُ أَجْرُهُ عِندَ رَبِّهِ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ", end: "وَلَا هُمْ يَحْزَنُونَ", link: "إبطال احتكارهم للجنة (111) بـ(بلى): الجنة لمن أسلم وجهه لله وأحسن العمل (ختام ص 17)." },
+
+      { n: 113, p: 18, r: 7, t: "وَقَالَتِ الْيَهُودُ لَيْسَتِ النَّصَارَىٰ عَلَىٰ شَيْءٍ وَقَالَتِ النَّصَارَىٰ لَيْسَتِ الْيَهُودُ عَلَىٰ شَيْءٍ وَهُمْ يَتْلُونَ الْكِتَابَ ۗ كَذَٰلِكَ قَالَ الَّذِينَ لَا يَعْلَمُونَ مِثْلَ قَوْلِهِمْ ۚ فَاللَّهُ يَحْكُمُ بَيْنَهُمْ يَوْمَ الْقِيَامَةِ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ", end: "يَخْتَلِفُونَ", link: "بعد دعوى احتكار الجنة في ص 17 (آية 111)، تبدأ ص 18 ببيان تكفير اليهود والنصارى بعضهم بعضاً." },
+      { n: 114, p: 18, r: 7, t: "وَمَنْ أَظْلَمُ مِمَّن مَّنَعَ مَسَاجِدَ اللَّهِ أَن يُذْكَرَ فِيهَا اسْمُهُ وَسَعَىٰ فِي خَرَابِهَا ۚ أُولَٰئِكَ مَا كَانَ لَهُمْ أَن يَدْخُلُوهَا إِلَّا خَائِفِينَ ۚ لَهُمْ فِي الدُّنْيَا خِزْيٌ وَلَهُمْ فِي الْآخِرَةِ عَذَابٌ عَظِيمٌ", end: "عَذَابٌ عَظِيمٌ", link: "بيان أشد أنواع الظلم والصد عن دين الله: منع المساجد وتخريبها." },
+      { n: 115, p: 18, r: 7, t: "وَلِلَّهِ الْمَشْرِقُ وَالْمَغْرِبُ ۚ فَأَيْنَمَا تُوَلُّوا فَثَمَّ وَجْهُ اللَّهِ ۚ إِنَّ اللَّهَ وَاسِعٌ عَلِيمٌ", end: "وَاسِعٌ عَلِيمٌ", link: "تسلية للمؤمنين إذا مُنعوا من المسجد الحرام (114): الأرض كلها لله والعبادة تصح في كل مكان." },
+      { n: 116, p: 18, r: 7, t: "وَقَالُوا اتَّخَذَ اللَّهُ وَلَدًا ۗ سُبْحَانَهُ ۖ بَل لَّهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ كُلٌّ لَّهُ قَانِتُونَ", end: "قَانِتُونَ", link: "تنزيه الله عن فرية اتخاذ الولد بعد إثبات سعة ملكه في المشرق والمغرب (115)." },
+      { n: 117, p: 18, r: 7, t: "بَدِيعُ السَّمَاوَاتِ وَالْأَرْضِ ۖ وَإِذَا قَضَىٰ أَمْرًا فَإِنَّمَا يَقُولُ لَهُ كُن فَيَكُونُ", end: "كُن فَيَكُونُ", link: "تتمة التنزيه في آية 116: الذي يخلق بـ(كن فيكون) غنيٌّ عن الولد والوسائط." },
+      { n: 118, p: 18, r: 7, t: "وَقَالَ الَّذِينَ لَا يَعْلَمُونَ لَوْلَا يُكَلِّمُنَا اللَّهُ أَوْ تَأْتِينَا آيَةٌ ۗ كَذَٰلِكَ قَالَ الَّذِينَ مِن قَبْلِهِم مِّثْلَ قَوْلِهِمْ ۘ تَشَابَهَتْ قُلُوبُهُمْ ۗ قَدْ بَيَّنَّا الْآيَاتِ لِقَوْمٍ يُوقِنُونَ", end: "لِقَوْمٍ يُوقِنُونَ", link: "بعد مقالة النصارى (116) تأتي مقالة المشركين (الذين لا يعلمون) في طلب المعجزات تعنتاً." },
+      { n: 119, p: 18, r: 7, t: "إِنَّا أَرْسَلْنَاكَ بِالْحَقِّ بَشِيرًا وَنَذِيرًا ۖ وَلَا تُسْأَلُ عَنْ أَصْحَابِ الْجَحِيمِ", end: "أَصْحَابِ الْجَحِيمِ", link: "تثبيت النبي ﷺ أمام عنادهم (118): مهمتك البلاغ بشيراً ونذيراً لا إجبارهم (ختام ص 18)." },
+
+      { n: 120, p: 19, r: 7, t: "وَلَن تَرْضَىٰ عَنكَ الْيَهُودُ وَلَا النَّصَارَىٰ حَتَّىٰ تَتَّبِعَ مِلَّتَهُمْ ۗ قُلْ إِنَّ هُدَى اللَّهِ هُوَ الْهُدَىٰ ۗ وَلَئِنِ اتَّبَعْتَ أَهْوَاءَهُم بَعْدَ الَّذِي جَاءَكَ مِنَ الْعِلْمِ ۙ مَا لَكَ مِنَ اللَّهِ مِن وَلِيٍّ وَلَا نَصِيرٍ", end: "وَلَا نَصِيرٍ", link: "بعد التثبيت في ختام ص 18 (119)، تبدأ ص 19 بقطع الطمع في رضا أهل الكتاب عن الرسول ﷺ إلا باتباع ملتهم." },
+      { n: 121, p: 19, r: 7, t: "الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَتْلُونَهُ حَقَّ تِلَاوَتِهِ أُولَٰئِكَ يُؤْمِنُونَ بِهِ ۗ وَمَن يَكْفُرْ بِهِ فَأُولَٰئِكَ هُمُ الْخَاسِرُونَ", end: "هُمُ الْخَاسِرُونَ", link: "استثناء المنصفين من أهل الكتاب الذين يتبعون الحق ويؤمنون بالقرآن، مقابل المعاندين في آية 120." },
+      { n: 122, p: 19, r: 7, t: "يَا بَنِي إِسْرَائِيلَ اذْكُرُوا نِعْمَتِيَ الَّتِي أَنْعَمْتُ عَلَيْكُمْ وَأَنِّي فَضَّلْتُكُمْ عَلَى الْعَالَمِينَ", end: "عَلَى الْعَالَمِينَ", link: "النداء الثالث والأخير لبني إسرائيل في السورة، ختاماً لقضيتهم والتمهيد للتحول إلى ملة إبراهيم." },
+      { n: 123, p: 19, r: 7, t: "وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا هُمْ يُنصَرُونَ", end: "وَلَا هُمْ يُنصَرُونَ", link: "تطابق في المطلع مع آية 48، وتقدم هنا (ولا يُقبل منها عدلٌ ولا تنفعها شفاعة) وتختم الربع السابع." },
+      { n: 124, p: 19, r: 8, rubStart: true, t: "۞ وَإِذِ ابْتَلَىٰ إِبْرَاهِيمَ رَبُّهُ بِكَلِمَاتٍ فَأَتَمَّهُنَّ ۖ قَالَ إِنِّي جَاعِلُكَ لِلنَّاسِ إِمَامًا ۖ قَالَ وَمِن ذُرِّيَّتِي ۖ قَالَ لَا يَنَالُ عَهْدِي الظَّالِمِينَ", end: "الظَّالِمِينَ", link: "بداية الربع الثامن (۞): انتقال من إخفاق بني إسرائيل في الوفاء بالعهد إلى نجاح إبراهيم عليه السلام واستحقاقه الإمامة." },
+      { n: 125, p: 19, r: 8, t: "وَإِذْ جَعَلْنَا الْبَيْتَ مَثَابَةً لِّلنَّاسِ وَأَمْنًا وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى ۖ وَعَهِدْنَا إِلَىٰ إِبْرَاهِيمَ وَإِسْمَاعِيلَ أَن طَهِّرَا بَيْتِيَ لِلطَّائِفِينَ وَالْعَاكِفِينَ وَالرُّكَّعِ السُّجُودِ", end: "وَالرُّكَّعِ السُّجُودِ", link: "ذكر البيت الحرام الذي بناه إبراهيم وإسماعيل ومقامه، بعد إثبات إمامته في آية 124." },
+      { n: 126, p: 19, r: 8, t: "وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ اجْعَلْ هَٰذَا بَلَدًا آمِنًا وَارْزُقْ أَهْلَهُ مِنَ الثَّمَرَاتِ مَنْ آمَنَ مِنْهُم بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۖ قَالَ وَمَن كَفَرَ فَأُمَتِّعُهُ قَلِيلًا ثُمَّ أَضْطَرُّهُ إِلَىٰ عَذَابِ النَّارِ ۖ وَبِئْسَ الْمَصِيرُ", end: "وَبِئْسَ الْمَصِيرُ", link: "دعاء إبراهيم لمكة بالأمن والرزق بعد جعل البيت مثابة وأمناً في آية 125 (ختام ص 19)." },
+
+      { n: 127, p: 20, r: 8, t: "وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ", end: "السَّمِيعُ الْعَلِيمُ", link: "تبدأ ص 20 بمشهد بناء الكعبة والدعاء بقبول العمل بعد دعاء الأمن والرزق في ختام ص 19." },
+      { n: 128, p: 20, r: 8, t: "رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ وَأَرِنَا مَنَاسِكَنَا وَتُبْ عَلَيْنَا ۖ إِنَّكَ أَنتَ التَّوَّابُ الرَّحِيمُ", end: "التَّوَّابُ الرَّحِيمُ", link: "استكمال دعاء إبراهيم وإسماعيل أثناء البناء (127): سؤال الثبات على الإسلام وتعلّم المناسك." },
+      { n: 129, p: 20, r: 8, t: "رَبَّنَا وَابْعَثْ فِيهِمْ رَسُولًا مِّنْهُمْ يَتْلُو عَلَيْهِمْ آيَاتِكَ وَيُعَلِّمُهُمُ الْكِتَابَ وَالْحَكِيمَةَ وَيُزَكِّيهِمْ ۚ إِنَّكَ أَنتَ الْعَزِيزُ الْحَكِيمُ", end: "الْعَزِيزُ الْحَكِيمُ", link: "الدعاء الثالث في البناء: بعثة الرسول الخاتم ﷺ من ذريته في تلك الأمة المسلمة (128)." },
+      { n: 130, p: 20, r: 8, t: "وَمَن يَرْغَبُ عَن مِّلَّةِ إِبْرَاهِيمَ إِلَّا مَن سَفِهَ نَفْسَهُ ۚ وَلَقَدِ اصْطَفَيْنَاهُ فِي الدُّنْيَا ۖ وَإِنَّهُ فِي الْآخِرَةِ لَمِنَ الصَّالِحِينَ", end: "لَمِنَ الصَّالِحِينَ", link: "تعقيب قرآني على مناقب إبراهيم (124-129): لا يترك ملته إلا السفيه." },
+      { n: 131, p: 20, r: 8, t: "إِذْ قَالَ لَهُ رَبُّهُ أَسْلِمْ ۖ قَالَ أَسْلَمْتُ لِرَبِّ الْعَالَمِينَ", end: "لِرَبِّ الْعَالَمِينَ", link: "تفسير لسبب اصطفاء إبراهيم في آية 130: سرعة استسلامه التام لأمر ربه." },
+      { n: 132, p: 20, r: 8, t: "وَوَصَّىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ وَيَعْقُوبُ يَا بَنِيَّ إِنَّ اللَّهَ اصْطَفَىٰ لَكُمُ الدِّينَ فَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسْلِمُونَ", end: "وَأَنتُم مُّسْلِمُونَ", link: "نقل تلك الملة (الإسلام) بالوصية إلى الأبناء والأحفاد، متابعةً لآية 131." },
+      { n: 133, p: 20, r: 8, t: "أَمْ كُنتُمْ شُهَدَاءَ إِذْ حَضَرَ يَعْقُوبَ الْمَوْتُ إِذْ قَالَ لِبَنِيهِ مَا تَعْبُدُونَ مِن بَعْدِي قَالُوا نَعْبُدُ إِلَٰهَكَ وَإِلَٰهَ آبَائِكَ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ إِلَٰهًا وَاحِدًا وَنَحْنُ لَهُ مُسْلِمُونَ", end: "وَنَحْنُ لَهُ مُسْلِمُونَ", link: "شهادة عملية لوصية يعقوب عند احتضاره (المذكورة في 132) وإقرار بنيه بالإسلام." },
+      { n: 134, p: 20, r: 8, t: "تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ وَلَكُم مَّا كَسَبْتُمْ ۖ وَلَا تُسْأَلُونَ عَمَّا كَانُوا يَعْمَلُونَ", end: "يَعْمَلُونَ", link: "ختام ص 20 بتقرير المسؤولية الفردية: لا ينفعكم نسب إبراهيم ويعقوب إن لم تعملوا." },
+
+      { n: 135, p: 21, r: 8, t: "وَقَالُوا كُونُوا هُودًا أَوْ نَصَارَىٰ تَهْتَدُوا ۗ قُلْ بَلْ مِلَّةَ إِبْرَاهِيمَ حَنِيفًا ۖ وَمَا كَانَ مِنَ الْمُشْرِكِينَ", end: "مِنَ الْمُشْرِكِينَ", link: "تبدأ ص 21 (الصفحة الأخيرة من الجزء الأول) بالرد على دعوة أهل الكتاب لليهودية أو النصرانية بتقديم ملة إبراهيم الحنيف." },
+      { n: 136, p: 21, r: 8, t: "قُولُوا آمَنَّا بِاللَّهِ وَمَا أُنزِلَ إِلَيْنَا وَمَا أُنزِلَ إِلَىٰ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ وَيَعْقُوبَ وَالْأَسْبَاطِ وَمَا أُوتِيَ مُوسَىٰ وَعِيسَىٰ وَمَا أُوتِيَ النَّبِيُّونَ مِن رَّبِّهِمْ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّنْهُمْ وَنَحْنُ لَهُ مُسْلِمُونَ", end: "وَنَحْنُ لَهُ مُسْلِمُونَ", link: "تلقين المؤمنين ميثاق الإيمان الشامل بجميع الرسل والكتب، تطبيقاً لملة إبراهيم (135)." },
+      { n: 137, p: 21, r: 8, t: "فَإِنْ آمَنُوا بِمِثْلِ مَا آمَنتُم بِهِ فَقَدِ اهْتَدَوا ۖ وَّإِن تَوَلَّوْا فَإِنَّمَا هُمْ فِي شِقَاقٍ ۖ فَسَيَكْفِيكَهُمُ اللَّهُ ۚ وَهُوَ السَّمِيعُ الْعَلِيمُ", end: "السَّمِيعُ الْعَلِيمُ", link: "نتيجة عرض هذا الإيمان الشامل (136) على أهل الكتاب: إما الهداية أو الشقاق." },
+      { n: 138, p: 21, r: 8, t: "صِبْغَةَ اللَّهِ ۖ وَمَنْ أَحْسَنُ مِنَ اللَّهِ صِبْغَةً ۖ وَنَحْنُ لَهُ عَابِدُونَ", end: "وَنَحْنُ لَهُ عَابِدُونَ", link: "بيان أن الإسلام والفطرة هي صبغة الله الحقيقية، رداً على تعميد النصارى ووسوم أهل الكتاب." },
+      { n: 139, p: 21, r: 8, t: "قُلْ أَتُحَاجُّونَنَا فِي اللَّهِ وَهُوَ رَبُّنَا وَرَبُّكُمْ وَلَنَا أَعْمَالُنَا وَلَكُمْ أَعْمَالُكُمْ وَنَحْنُ لَهُ مُخْلِصُونَ", end: "مُخْلِصُونَ", link: "محاجّة أهل الكتاب بعد بيان صبغة الله (138) وإعلان الإخلاص له وحده." },
+      { n: 140, p: 21, r: 8, t: "أَمْ تَقُولُونَ إِنَّ إِبْرَاهِيمَ وَإِسْمَاعِيلَ وَإِسْحَاقَ وَيَعْقُوبَ وَالْأَسْبَاطَ كَانُوا هُودًا أَوْ نَصَارَىٰ ۗ قُلْ أَأَنتُمْ أَعْلَمُ أَمِ اللَّهُ ۗ وَمَنْ أَظْلَمُ مِمَّن كَتَمَ شَهَادَةً عِندَهُ مِنَ اللَّهِ ۗ وَمَا اللَّهُ بِغَافِلٍ عَمَّا تَعْمَلُونَ", end: "عَمَّا تَعْمَلُونَ", link: "إلزامهم بالحجة التاريخية: إبراهيم ومن بعده سبقوا التوراة والإنجيل فكيف يكونون هوداً أو نصارى؟" },
+      { n: 141, p: 21, r: 8, t: "تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ وَلَكُم مَّا كَسَبْتُمْ ۖ وَلَا تُسْأَلُونَ عَمَّا كَانُوا يَعْمَلُونَ", end: "يَعْمَلُونَ", link: "الآية الختامية للجزء الأول (ص 21): تكرار التقرير الختامي في آية 134 لطيّ صفحة الجدال في الأنبياء السابقين والبدء بمرحلة التشريع والقبلة في الجزء الثاني." }
+    ];
+
+    const MUTASHABIHAT_BANK = [
+      {
+        id: "mut_1",
+        prompt: "وَإِذَا قِيلَ لَهُمْ لَا تُفْسِدُوا فِي الْأَرْضِ قَالُوا إِنَّمَا نَحْنُ مُصْلِحُونَ ۝ أَلَا إِنَّهُمْ هُمُ الْمُفْسِدُونَ وَلَٰكِن ...",
+        instruction: "ما الخاتمة الدقيقة للآية (12) مقارنةً بالآية (13)؟",
+        options: ["لَّا يَشْعُرُونَ", "لَّا يَعْلَمُونَ", "لَّا يَعْقِلُونَ", "لَّا يُبْصِرُونَ"],
+        correctIdx: 0, page: 3, rub: 1,
+        link: "ضابط المتشابهات: آية 12 في الإفساد وتنتهي بـ(وَلَٰكِن لَّا يَشْعُرُونَ) مثل آية 9 (وَمَا يَشْعُرُونَ)؛ لأن الإفساد خفيّ يغيب عن الشعور، أما آية 13 (أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ) فتنتهي بـ(وَلَٰكِن لَّا يَعْلَمُونَ) لأن السفه ضد العلم."
+      },
+      {
+        id: "mut_2",
+        prompt: "وَإِذَا قِيلَ لَهُمْ آمِنُوا كَمَا آمَنَ النَّاسُ قَالُوا أَنُؤْمِنُ كَمَا آمَنَ السُّفَهَاءُ ۗ أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ وَلَٰكِن ...",
+        instruction: "اختر الخاتمة الصحيحة للآية (13) من سورة البقرة:",
+        options: ["لَّا يَعْلَمُونَ", "لَّا يَشْعُرُونَ", "لَّا يَرْجِعُونَ", "لَّا يَعْقِلُونَ"],
+        correctIdx: 0, page: 3, rub: 1,
+        link: "ضابط المتشابهات: السفه هو نقص العقل والعلم، ولذلك خُتمت آية السفهاء (13) بـ(وَلَٰكِن لَّا يَعْلَمُونَ)، بخلاف آية المفسدين (12) التي خُتمت بـ(لَّا يَشْعُرُونَ)."
+      },
+      {
+        id: "mut_3",
+        prompt: "وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا ...",
+        instruction: "ميّز بين آية (14) وآية (76) في (وَإِذَا لَقُوا الَّذِينَ آمَنُوا):",
+        options: [
+          "إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ",
+          "أَتُحَدِّثُونَهُم بِمَا فَتَحَ اللَّهُ عَلَيْكُمْ لِيُحَاجُّوكُم بِهِ عِندَ رَبِّكُمْ",
+          "إِنَّمَا نَحْنُ مُصْلِحُونَ",
+          "لَنْ تَمَسَّنَا النَّارُ إِلَّا أَيَّامًا مَّعْدُودَةً"
+        ],
+        correctIdx: 0, page: 3, rub: 1,
+        link: "ضابط المتشابهات: في الربع الأول (آية 14) الكلام عن المنافقين مع (شياطينهم): (وَإِذَا خَلَوْا إِلَىٰ شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ)؛ أما في الحزب الثاني (آية 76) فالكلام عن اليهود: (وَإِذَا خَلَا بَعْضُهُمْ إِلَىٰ بَعْضٍ قَالُوا أَتُحَدِّثُونَهُم...)."
+      },
+      {
+        id: "mut_4",
+        prompt: "يَا بَنِي إِسْرَائِيلَ اذْكُرُوا نِعْمَتِيَ الَّتِي أَنْعَمْتُ عَلَيْكُمْ ...",
+        instruction: "النداء الأول في سورة البقرة (آية 40، ص 7) جاءت تكملته بلفظ:",
+        options: [
+          "وَأَوْفُوا بِعَهْدِي أُوفِ بِعَهْدِكُمْ وَإِيَّايَ فَارْهَبُونِ",
+          "وَأَنِّي فَضَّلْتُكُمْ عَلَى الْعَالَمِينَ ۝ وَاتَّقُوا يَوْمًا...",
+          "وَآمِنُوا بِمَا أَنزَلْتُ مُصَدِّقًا لِّمَا مَعَكُمْ",
+          "خُذُوا مَا آتَيْنَاكُم بِقُوَّةٍ وَاذْكُرُوا مَا فِيهِ"
+        ],
+        correctIdx: 0, page: 7, rub: 2,
+        link: "ضابط النداءات الثلاثة: النداء الأول (40) يبدأ بطلب الوفاء بالعهد (وَأَوْفُوا بِعَهْدِي)؛ أما النداء الثاني (47) والثالث (122) فكلاهما بلفظ (وَأَنِّي فَضَّلْتُكُمْ عَلَى الْعَالَمِينَ)."
+      },
+      {
+        id: "mut_5",
+        prompt: "يَا بَنِي إِسْرَائِيلَ اذْكُرُوا نِعْمَتِيَ الَّتِي أَنْعَمْتُ عَلَيْكُمْ وَأَنِّي فَضَّلْتُكُمْ عَلَى الْعَالَمِينَ ۝ وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا ...",
+        instruction: "ما الترتيب الدقيق في الآية (48، ص 7) مقارنةً بالآية (123، ص 19)؟",
+        options: [
+          "وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ",
+          "وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا هُمْ يُنصَرُونَ",
+          "وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ",
+          "وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا هُمْ يُنصَرُونَ"
+        ],
+        correctIdx: 0, page: 7, rub: 3,
+        link: "ضابط الترتيب بين (48) و(123): في الآية الأولى (48) تُقدَّم الشفاعة بلفظ (وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ)؛ وفي الثانية (123) يتقدم العدل بلفظ (وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ)."
+      },
+      {
+        id: "mut_6",
+        prompt: "وَاتَّقُوا يَوْمًا لَّا تَجْزِي نَفْسٌ عَن نَّفْسٍ شَيْئًا ... (الآية 123، ص 19، ختام الربع السابع)",
+        instruction: "اختر النص الدقيق للآية (123):",
+        options: [
+          "وَلَا يُقْبَلُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا هُمْ يُنصَرُونَ",
+          "وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ",
+          "وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا هُمْ يُنصَرُونَ",
+          "وَلَا تَنفَعُهَا شَفَاعَةٌ وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ وَلَا هُمْ يُنصَرُونَ"
+        ],
+        correctIdx: 0, page: 19, rub: 7,
+        link: "ضابط آية 123: تذكّر أن (لا يُقبل) جاءت في الموضعين أولاً، ففي 48 (لا يُقبل منها شفاعة)، وفي 123 (لا يُقبل منها عدل ولا تنفعها شفاعة)."
+      },
+      {
+        id: "mut_7",
+        prompt: "وَإِذْ قُلْتُمْ يَا مُوسَىٰ لَن نُّؤْمِنَ لَكَ حَتَّىٰ نَرَى اللَّهَ جَهْرَةً فَأَخَذَتْكُمُ الصَّاعِقَةُ وَأَنتُمْ تَنظُرُونَ ۝ ثُمَّ ...",
+        instruction: "ما الآية التالية مباشرة (آية 56)، وما فاصلتها مقارنة بآية 53؟",
+        options: [
+          "ثُمَّ بَعَثْنَاكُم مِّن بَعْدِ مَوْتِكُمْ لَعَلَّكُمْ تَشْكُرُونَ",
+          "ثُمَّ بَعَثْنَاكُم مِّن بَعْدِ مَوْتِكُمْ لَعَلَّكُمْ تَهْتَدُونَ",
+          "ثُمَّ عَفَوْنَا عَنكُم مِّن بَعْدِ ذَٰلِكَ لَعَلَّكُمْ تَشْكُرُونَ",
+          "ثُمَّ عَفَوْنَا عَنكُم مِّن بَعْدِ ذَٰلِكَ لَعَلَّكُمْ تَعْقِلُونَ"
+        ],
+        correctIdx: 0, page: 8, rub: 3,
+        link: "ضابط ص 8: قاعدتها (ثم عفونا... لعلكم تشكرون 52) و(ثم بعثناكم... لعلكم تشكرون 56)، فكل (ثُمَّ) في هذه الصفحة تنتهي بـ(لعلكم تشكرون)، أما (آتينا موسى الكتاب 53) فتنتهي بـ(لعلكم تهتدون)."
+      },
+      {
+        id: "mut_8",
+        prompt: "وَإِذْ قَالَ مُوسَىٰ لِقَوْمِهِ يَا قَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم بِاتِّخَاذِكُمُ الْعِجْلَ ... (آية 54)",
+        instruction: "بمَ يختلف مطلع آية (54) عن مطلع آية (67) في قصة البقرة؟",
+        options: [
+          "في 54: (يَا قَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم)، وفي 67: (إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تَذْبَحُوا بَقَرَةً) بدون (يا قوم)",
+          "في 54 بدون (يا قوم)، وفي 67 بلفظ (يا قوم)",
+          "كلاهما يبدأ بـ(يا قوم)",
+          "في 54 بلفظ (وَإِذْ قُلْتُمْ يَا مُوسَىٰ)، وفي 67 بلفظ (وَإِذْ قَالَ مُوسَىٰ)"
+        ],
+        correctIdx: 0, page: 8, rub: 3,
+        link: "ضابط (وإذ قال موسى لقومه): عند التوبة من العجل (54) ناداهم بعطف (يَا قَوْمِ إِنَّكُمْ ظَلَمْتُمْ أَنفُسَكُم)؛ أما عند الأمر بالذبح (67) فجاء مباشرة دون نداء (إِنَّ اللَّهَ يَأْمُرُكُمْ أَن تَذْبَحُوا بَقَرَةً)."
+      },
+      {
+        id: "mut_9",
+        prompt: "قَالُوا ادْعُ لَنَا رَبَّكَ يُبَيِّن لَّنَا ... (في قصة البقرة: الآيات 68، 69، 70)",
+        instruction: "ما الترتيب الصحيح لأسئلة بني إسرائيل الثلاثة في الآيات 68 و69 و70؟",
+        options: [
+          "مَا هِيَ (68) ← مَا لَوْنُهَا (69) ← مَا هِيَ إِنَّ الْبَقَرَ تَشَابَهَ عَلَيْنَا (70)",
+          "مَا لَوْنُهَا (68) ← مَا هِيَ (69) ← مَا عُمْرُهَا (70)",
+          "مَا هِيَ (68) ← مَا سِنُّهَا (69) ← مَا لَوْنُهَا (70)",
+          "مَا هِيَ إِنَّ الْبَقَرَ تَشَابَهَ عَلَيْنَا (68) ← مَا لَوْنُهَا (69) ← مَا هِيَ (70)"
+        ],
+        correctIdx: 0, page: 10, rub: 4,
+        link: "ضابط أسئلة البقرة: الأول (ما هي) للسن، الثاني (ما لونها) في ختام ص 10، والثالث في مطلع ص 11 يعود بـ(ما هي إن البقر تشابه علينا) للعمل والصفات."
+      },
+      {
+        id: "mut_10",
+        prompt: "وَإِذْ أَخَذْنَا مِيثَاقَكُمْ وَرَفَعْنَا فَوْقَكُمُ الطُّورَ خُذُوا مَا آتَيْنَاكُم بِقُوَّةٍ ... (آية 63 vs آية 93)",
+        instruction: "بمَ تختلف الآية (93، ص 14) عن الآية (63، ص 10)؟",
+        options: [
+          "في 63: (وَاذْكُرُوا مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ)، وفي 93: (وَاسْمَعُوا ۖ قَالُوا سَمِعْنَا وَعَصَيْنَا...)",
+          "في 63: (وَاسْمَعُوا)، وفي 93: (وَاذْكُرُوا مَا فِيهِ)",
+          "في 63: (خُذُوا مَا آتَيْنَاكُم)، وفي 93: (خُذُوا الْكِتَابَ)",
+          "لا فرق بينهما في الحروف"
+        ],
+        correctIdx: 0, page: 14, rub: 6,
+        link: "ضابط الميثاقين: في الربع الرابع (63) كان سياق التقوى والخشية: (وَاذْكُرُوا مَا فِيهِ لَعَلَّكُمْ تَتَّقُونَ)؛ أما في الربع السادس (93) فسياق فضح عنادهم: (وَاسْمَعُوا ۖ قَالُوا سَمِعْنَا وَعَصَيْنَا)."
+      },
+      {
+        id: "mut_11",
+        prompt: "وَلَمَّا جَاءَهُمْ كِتَابٌ مِّنْ عِندِ اللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ ... (89) vs وَلَمَّا جَاءَهُمْ رَسُولٌ مِّنْ عِندِ اللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ ... (101)",
+        instruction: "ما الترتيب الصحيح في السورة بين (كِتَابٌ) و(رَسُولٌ) في هذين الموضعين؟",
+        options: [
+          "الموضع الأول (آية 89، ص 14): كِتَابٌ — والموضع الثاني (آية 101، ص 15): رَسُولٌ",
+          "الموضع الأول (آية 89): رَسُولٌ — والموضع الثاني (آية 101): كِتَابٌ",
+          "كلاهما بلفظ (كِتَابٌ)",
+          "كلاهما بلفظ (رَسُولٌ)"
+        ],
+        correctIdx: 0, page: 14, rub: 5,
+        link: "ضابط الترتيب: الكتاب أولاً في آية 89 (أول ص 14)، والرسول ثانياً في آية 101 (آخر ص 15)؛ لأن ص 14 تتبع آية 88 عن كفرهم بالقرآن، وآية 101 تعقب على نقض العهود بنبذ الكتاب عند مجيء الرسول."
+      },
+      {
+        id: "mut_12",
+        prompt: "أَوَلَا يَعْلَمُونَ أَنَّ اللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ (آية 77) — وَأَيْنَ تَقَعُ (أَفَلَا تَعْقِلُونَ)؟",
+        instruction: "ما الآية التي تسبق مباشرةً (أَوَلَا يَعْلَمُونَ أَنَّ اللَّهَ يَعْلَمُ...) وتنتهي بـ(أَفَلَا تَعْقِلُونَ)؟",
+        options: [
+          "الآية 76 (ختام ص 11): وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَا بَعْضُهُمْ إِلَىٰ بَعْضٍ...",
+          "الآية 44: أَتَأْمُرُونَ النَّاسَ بِالْبِرِّ وَتَنسَوْنَ أَنفُسَكُمْ...",
+          "الآية 73: كَذَٰلِكَ يُحْيِي اللَّهُ الْمَوْتَىٰ وَيُرِيكُمْ آيَاتِهِ...",
+          "الآية 75: أَفَتَطْمَعُونَ أَن يُؤْمِنُوا لَكُمْ..."
+        ],
+        correctIdx: 0, page: 12, rub: 5,
+        link: "الربط بين ص 11 وص 12: خُتمت ص 11 بآية 76 بـ(أَفَلَا تَعْقِلُونَ) على تآمرهم في الخفاء، فافتُتحت ص 12 بالرد عليهم في آية 77: (أَوَلَا يَعْلَمُونَ أَنَّ اللَّهَ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ)."
+      },
+      {
+        id: "mut_13",
+        prompt: "بَلَىٰ مَن كَسَبَ سَيِّئَةً ... (آية 81) vs بَلَىٰ مَنْ أَسْلَمَ وَجْهَهُ لِلَّهِ ... (آية 112)",
+        instruction: "ما وجه التمييز في البداية والخاتمة بين موضعي (بَلَىٰ مَن) في الجزء الأول؟",
+        options: [
+          "81 للرد على (لن تمسنا النار): أصحاب النار هم فيها خالدون؛ و112 للرد على (لن يدخل الجنة): ولا خوف عليهم ولا هم يحزنون",
+          "81 عن الجنة و112 عن النار",
+          "كلاهما ينتهي بـ(هم فيها خالدون)",
+          "كلاهما ينتهي بـ(ولا خوف عليهم ولا هم يحزنون)"
+        ],
+        correctIdx: 0, page: 12, rub: 5,
+        link: "ضابط (بلى من): الأولى (81) تنقض دعوى النجاة من النار فخاتمتها (أصحاب النار هم فيها خالدون)؛ والثانية (112) تنقض احتكار الجنة فخاتمتها (له أجره عند ربه ولا خوف عليهم ولا هم يحزنون)."
+      },
+      {
+        id: "mut_14",
+        prompt: "وَمَا اللَّهُ بِغَافِلٍ عَمَّا ... (الآيات 74، 85، 140 في الجزء الأول)",
+        instruction: "في الآيات (74) و(85) و(140) من سورة البقرة، كيف جاءت الفاصلة؟",
+        options: [
+          "جميعها بالتاء: (عَمَّا تَعْمَلُونَ)",
+          "جميعها بالياء: (عَمَّا يَعْمَلُونَ)",
+          "74 و85 بالتاء، و140 بالياء",
+          "74 بالياء، و85 و140 بالتاء"
+        ],
+        correctIdx: 0, page: 21, rub: 8,
+        link: "ضابط مهم جداً للجزء الأول: مواضع (وَمَا اللَّهُ بِغَافِلٍ عَمَّا...) الثلاثة في الجزء الأول (74، 85، 140) كلها بخطاب المواجهة بالتاء (عَمَّا تَعْمَلُونَ)، أما مواضع الجزء الثاني (144، 149) فتأتي بالياء (عَمَّا يَعْمَلُونَ)."
+      },
+      {
+        id: "mut_15",
+        prompt: "تِلْكَ أُمَّةٌ قَدْ خَلَتْ ۖ لَهَا مَا كَسَبَتْ وَلَكُم مَّا كَسَبْتُمْ ۖ وَلَا تُسْأَلُونَ عَمَّا كَانُوا يَعْمَلُونَ",
+        instruction: "في أي آيتين من الجزء الأول تكررت هذه الآية بحروفها؟",
+        options: [
+          "الآية 134 (ختام ص 20) والآية 141 (ختام ص 21 ونهاية الجزء الأول)",
+          "الآية 126 (ختام ص 19) والآية 141 (ختام ص 21)",
+          "الآية 130 والآية 140",
+          "الآية 134 فقط ولم تتكرر في الجزء الأول"
+        ],
+        correctIdx: 0, page: 21, rub: 8,
+        link: "ضابط التكرار: خُتمت بها قصة وصية يعقوب في ص 20 (آية 134)، ثم أُعيدت في ختام الجدل مع أهل الكتاب عن أنساب الأنبياء في ص 21 (آية 141) ليُطوى بها الجزء الأول."
+      },
+      {
+        id: "mut_16",
+        prompt: "إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ — تكررت في الجزء الأول في الآيات (20) و(106) و(109).",
+        instruction: "ما الفارق في الأداة قبلها بين آية (106) وآية (109) في الصفحة 17؟",
+        options: [
+          "في 106: (أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ)، وفي 109: (إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ)",
+          "في 106: (إِنَّ اللَّهَ)، وفي 109: (أَلَمْ تَعْلَمْ أَنَّ اللَّهَ)",
+          "كلاهما بلفظ (إِنَّ اللَّهَ)",
+          "في 109: (وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ)"
+        ],
+        correctIdx: 0, page: 17, rub: 7,
+        link: "ضابط ص 17: تفتتح الآيتان 106 و107 بـ(أَلَمْ تَعْلَمْ أَنَّ اللَّهَ)، فناسب أن تختم 106 بنفس السؤال (أَلَمْ تَعْلَمْ أَنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ)، بينما 109 إخبارية: (إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ)."
+      }
+    ];
+
+    const STORAGE_KEY = "baqarah_hifz_v1";
+
+    let appState = {
+      sessionsCount: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      sessions: [],
+      missedQuestions: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            sessionsCount: Number(parsed.sessionsCount) || 0,
+            totalAnswered: Number(parsed.totalAnswered) || 0,
+            totalCorrect: Number(parsed.totalCorrect) || 0,
+            sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+            missedQuestions: Array.isArray(parsed.missedQuestions) ? parsed.missedQuestions : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    let selectedMode = "comprehensive";
+    let currentQuiz = {
+      active: false,
+      isMissedMode: false,
+      questions: [],
+      index: 0,
+      score: 0,
+      answeredCurrent: false,
+      wrongInSession: [],
+      modeLabel: "",
+      scopeLabel: ""
+    };
+
+    let currentOrderItems = [];
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function truncateText(text, wordsCount) {
+      const words = text.split(/\s+/);
+      if (words.length <= wordsCount) return text;
+      return words.slice(0, wordsCount).join(" ") + " ...";
+    }
+
+    function tailText(text, wordsCount) {
+      const words = text.split(/\s+/);
+      if (words.length <= wordsCount) return text;
+      return "... " + words.slice(-wordsCount).join(" ");
+    }
+
+    function getScopedAyahs() {
+      const scope = document.getElementById("scopeType").value;
+      if (scope === "pages") {
+        let p1 = parseInt(document.getElementById("pageFrom").value, 10) || 2;
+        let p2 = parseInt(document.getElementById("pageTo").value, 10) || 21;
+        if (p1 < 2) p1 = 2;
+        if (p2 > 21) p2 = 21;
+        if (p1 > p2) [p1, p2] = [p2, p1];
+        return {
+          list: AYAHS.filter(a => a.p >= p1 && a.p <= p2),
+          label: `الصفحات ${p1} – ${p2}`
+        };
+      }
+      if (scope === "rub") {
+        const rubNum = parseInt(document.getElementById("rubSelect").value, 10) || 1;
+        return {
+          list: AYAHS.filter(a => a.r === rubNum),
+          label: `الربع ${rubNum}`
+        };
+      }
+      return {
+        list: AYAHS.slice(),
+        label: "الجزء كاملاً (ص 2–21)"
+      };
+    }
+
+    function pickDistractors(correctAyah, pool, difficulty, field = "t") {
+      const firstWord = correctAyah.t.replace("۞ ", "").split(/\s+/)[0];
+      let candidates = pool.filter(a => a.n !== correctAyah.n);
+
+      if (difficulty === "huffaz" || difficulty === "hard") {
+        const similarStart = candidates.filter(a => a.t.replace("۞ ", "").startsWith(firstWord));
+        const nearby = candidates.filter(a => Math.abs(a.n - correctAyah.n) <= 18 && a.n !== correctAyah.n);
+        const combined = [...new Map([...similarStart, ...nearby].map(x => [x.n, x])).values()];
+        if (combined.length >= 3) {
+          candidates = combined;
+        }
+      }
+
+      const chosen = shuffle(candidates).slice(0, 3);
+      const opts = [correctAyah[field]];
+      for (const c of chosen) {
+        if (!opts.includes(c[field])) opts.push(c[field]);
+      }
+      while (opts.length < 4) {
+        const rnd = AYAHS[Math.floor(Math.random() * AYAHS.length)];
+        if (rnd.n !== correctAyah.n && !opts.includes(rnd[field])) opts.push(rnd[field]);
+      }
+      return opts;
+    }
+
+    function formatOptionByDifficulty(text, difficulty) {
+      if (difficulty === "huffaz") return truncateText(text, 10);
+      if (difficulty === "hard") return truncateText(text, 15);
+      return truncateText(text, 24);
+    }
+
+    function makeNextQuestion(ayah, difficulty) {
+      const next = AYAHS.find(a => a.n === ayah.n + 1);
+      if (!next) return null;
+      const rawOpts = pickDistractors(next, AYAHS, difficulty, "t");
+      const formatted = rawOpts.map(o => formatOptionByDifficulty(o, difficulty));
+      const correctStr = formatted[0];
+      const shuffled = shuffle(formatted);
+
+      let promptStr = ayah.t;
+      if (difficulty === "huffaz") {
+        promptStr = tailText(ayah.t, 9) + ` <span class="ayah-num">آية ${ayah.n}</span>`;
+      } else if (difficulty === "hard") {
+        promptStr = tailText(ayah.t, 14) + ` <span class="ayah-num">آية ${ayah.n}</span>`;
+      } else {
+        promptStr = ayah.t + ` <span class="ayah-num">آية ${ayah.n}</span>`;
+      }
+
+      return {
+        uid: `next_${ayah.n}`,
+        type: "mcq",
+        category: "الربط بالآية التالية",
+        page: ayah.p,
+        rub: ayah.r,
+        instruction: "ما هي الآية التالية مباشرةً لهذه الآية؟",
+        promptHtml: promptStr,
+        options: shuffled,
+        correctIdx: shuffled.indexOf(correctStr),
+        link: `الآية (${next.n}): ${next.link}`
+      };
+    }
+
+    function makePrevQuestion(ayah, difficulty) {
+      const prev = AYAHS.find(a => a.n === ayah.n - 1);
+      if (!prev) return null;
+      const rawOpts = pickDistractors(prev, AYAHS, difficulty, "t");
+      const formatted = rawOpts.map(o => formatOptionByDifficulty(o, difficulty));
+      const correctStr = formatted[0];
+      const shuffled = shuffle(formatted);
+
+      let promptStr = ayah.t;
+      if (difficulty === "huffaz") {
+        promptStr = truncateText(ayah.t, 8) + ` <span class="ayah-num">آية ${ayah.n}</span>`;
+      } else {
+        promptStr = ayah.t + ` <span class="ayah-num">آية ${ayah.n}</span>`;
+      }
+
+      return {
+        uid: `prev_${ayah.n}`,
+        type: "mcq",
+        category: "الربط بالآية السابقة",
+        page: ayah.p,
+        rub: ayah.r,
+        instruction: "ما هي الآية التي تسبق هذه الآية مباشرةً؟",
+        promptHtml: promptStr,
+        options: shuffled,
+        correctIdx: shuffled.indexOf(correctStr),
+        link: `الربط بين (${prev.n}) و(${ayah.n}): ${ayah.link}`
+      };
+    }
+
+    function makeEndingQuestion(ayah, difficulty) {
+      const words = ayah.t.split(/\s+/);
+      if (words.length < 7) return null;
+      const endWordsCount = ayah.end.split(/\s+/).length;
+      const bodyWords = words.slice(0, Math.max(4, words.length - endWordsCount));
+      const promptStr = bodyWords.join(" ") + " ......... " + `<span class="ayah-num">آية ${ayah.n}</span>`;
+
+      const uniqueEndings = [...new Set(AYAHS.filter(a => a.n !== ayah.n && a.end.split(/\s+/).length >= 2).map(a => a.end))];
+      const distractors = shuffle(uniqueEndings).slice(0, 3);
+      const opts = shuffle([ayah.end, ...distractors]);
+
+      return {
+        uid: `end_${ayah.n}`,
+        type: "mcq",
+        category: "نهايات وفواصل الآيات",
+        page: ayah.p,
+        rub: ayah.r,
+        instruction: "أكمل نهاية (فاصلة) الآية الكريمة بدقة:",
+        promptHtml: promptStr,
+        options: opts,
+        correctIdx: opts.indexOf(ayah.end),
+        link: `تأمل ختام الآية (${ayah.n}): «${ayah.end}». ${ayah.link}`
+      };
+    }
+
+    function makeBoundaryQuestion(ayah, kind, difficulty) {
+      const next = AYAHS.find(a => a.n === ayah.n + 1);
+      if (!next) return null;
+
+      if (kind === "page" && next.p === ayah.p + 1) {
+        const rawOpts = pickDistractors(next, AYAHS, difficulty, "t").map(o => formatOptionByDifficulty(o, difficulty));
+        const correctStr = rawOpts[0];
+        const shuffled = shuffle(rawOpts);
+        return {
+          uid: `page_link_${ayah.p}_${next.p}`,
+          type: "mcq",
+          category: `ربط نهاية ص ${ayah.p} ببداية ص ${next.p}`,
+          page: ayah.p,
+          rub: ayah.r,
+          instruction: `هذه آخر آية في الصفحة (${ayah.p}). ما أول آية في الصفحة (${next.p})؟`,
+          promptHtml: `${tailText(ayah.t, 16)} <span class="ayah-num">نهاية ص ${ayah.p} (آية ${ayah.n})</span>`,
+          options: shuffled,
+          correctIdx: shuffled.indexOf(correctStr),
+          link: `الربط بين الصفحتين (${ayah.p} ← ${next.p}): ${next.link}`
+        };
+      }
+
+      if (kind === "rub" && next.rubStart) {
+        const rawOpts = pickDistractors(next, AYAHS, difficulty, "t").map(o => formatOptionByDifficulty(o, difficulty));
+        const correctStr = rawOpts[0];
+        const shuffled = shuffle(rawOpts);
+        return {
+          uid: `rub_link_${ayah.r}_${next.r}`,
+          type: "mcq",
+          category: `ربط الأرباع ۞ (الربع ${ayah.r} ← ${next.r})`,
+          page: ayah.p,
+          rub: ayah.r,
+          instruction: `هذه آخر آية في الربع (${ayah.r}). ما مطلع الربع التالي (۞ الربع ${next.r})؟`,
+          promptHtml: `${tailText(ayah.t, 16)} <span class="ayah-num">نهاية الربع ${ayah.r} (آية ${ayah.n})</span>`,
+          options: shuffled,
+          correctIdx: shuffled.indexOf(correctStr),
+          link: `الربط عند علامة النجمة ۞ (${ayah.r} ← ${next.r}): ${next.link}`
+        };
+      }
+      return null;
+    }
+
+    function makeOrderingQuestion(startAyah) {
+      const slice = AYAHS.filter(a => a.n >= startAyah.n && a.n < startAyah.n + 4);
+      if (slice.length < 4) return null;
+      let shuffled = shuffle(slice);
+      if (shuffled.every((x, idx) => x.n === slice[idx].n)) {
+        shuffled = [slice[1], slice[3], slice[0], slice[2]];
+      }
+      return {
+        uid: `order_${startAyah.n}`,
+        type: "order",
+        category: "ترتيب المقاطع",
+        page: startAyah.p,
+        rub: startAyah.r,
+        instruction: "رتّب هذه الآيات الأربع حسب تسلسلها الصحيح في المصحف (من الأعلى للأسفل):",
+        promptHtml: `المقطع من الآية (${slice[0].n}) إلى (${slice[3].n}) — الصفحة ${startAyah.p}`,
+        items: shuffled.map(a => ({ n: a.n, text: truncateText(a.t, 16) })),
+        correctOrder: slice.map(a => a.n),
+        link: `التسلسل المنطقي للمقطع: ` + slice.map(a => `(${a.n}) ${a.link}`).join(" • ")
+      };
+    }
+
+    function buildQuestionPool(mode, scopedList, difficulty) {
+      const pool = [];
+      const minP = Math.min(...scopedList.map(a => a.p));
+      const maxP = Math.max(...scopedList.map(a => a.p));
+      const rubsInScope = new Set(scopedList.map(a => a.r));
+
+      const mutPool = MUTASHABIHAT_BANK.filter(m => (m.page >= minP && m.page <= maxP) || rubsInScope.has(m.rub)).map(m => ({
+        uid: m.id,
+        type: "mcq",
+        category: "المتشابهات اللفظية",
+        page: m.page,
+        rub: m.rub,
+        instruction: m.instruction,
+        promptHtml: m.prompt,
+        options: m.options.slice(),
+        correctIdx: m.correctIdx,
+        link: m.link
+      }));
+
+      const pageBoundaries = [];
+      const rubBoundaries = [];
+      for (const a of scopedList) {
+        const pq = makeBoundaryQuestion(a, "page", difficulty);
+        if (pq) pageBoundaries.push(pq);
+        const rq = makeBoundaryQuestion(a, "rub", difficulty);
+        if (rq) rubBoundaries.push(rq);
+      }
+
+      if (mode === "mutashabihat") {
+        return shuffle(mutPool.length ? mutPool : MUTASHABIHAT_BANK.map(m => ({ ...m, uid: m.id, type: "mcq", category: "المتشابهات اللفظية", promptHtml: m.prompt })));
+      }
+
+      if (mode === "boundaries") {
+        const combined = [...rubBoundaries, ...pageBoundaries];
+        return shuffle(combined.length ? combined : scopedList.slice(0, 10).map(a => makeNextQuestion(a, difficulty)).filter(Boolean));
+      }
+
+      if (mode === "linking") {
+        for (const a of scopedList) {
+          const nq = makeNextQuestion(a, difficulty);
+          if (nq) pool.push(nq);
+          if (a.n > 1) {
+            const pq = makePrevQuestion(a, difficulty);
+            if (pq) pool.push(pq);
+          }
+        }
+        return shuffle(pool);
+      }
+
+      if (mode === "endings") {
+        for (const a of scopedList) {
+          const eq = makeEndingQuestion(a, difficulty);
+          if (eq) pool.push(eq);
+        }
+        return shuffle(pool);
+      }
+
+      if (mode === "ordering") {
+        for (let i = 0; i < scopedList.length - 3; i += 2) {
+          const oq = makeOrderingQuestion(scopedList[i]);
+          if (oq) pool.push(oq);
+        }
+        return shuffle(pool);
+      }
+
+      const nextQs = shuffle(scopedList.map(a => makeNextQuestion(a, difficulty)).filter(Boolean));
+      const prevQs = shuffle(scopedList.map(a => makePrevQuestion(a, difficulty)).filter(Boolean));
+      const endQs = shuffle(scopedList.map(a => makeEndingQuestion(a, difficulty)).filter(Boolean));
+      const orderQs = [];
+      for (let i = 0; i < scopedList.length - 3; i += 4) {
+        const oq = makeOrderingQuestion(scopedList[i]);
+        if (oq) orderQs.push(oq);
+      }
+
+      pool.push(
+        ...nextQs.slice(0, 18),
+        ...prevQs.slice(0, 14),
+        ...rubBoundaries,
+        ...pageBoundaries,
+        ...shuffle(mutPool),
+        ...endQs.slice(0, 10),
+        ...shuffle(orderQs).slice(0, 6)
+      );
+      return shuffle(pool);
+    }
+
+    function showView(viewId) {
+      ["viewHome", "viewQuiz", "viewResults", "viewReader"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("mainNav").classList.toggle("hidden", viewId === "viewQuiz");
+      document.getElementById("tabHome").classList.toggle("active", viewId === "viewHome");
+      document.getElementById("tabReader").classList.toggle("active", viewId === "viewReader");
+    }
+
+    function renderDashboard() {
+      document.getElementById("statSessions").textContent = appState.sessionsCount;
+      document.getElementById("statAnswered").textContent = appState.totalAnswered;
+      const acc = appState.totalAnswered > 0 ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) : 0;
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+
+      const missedCount = appState.missedQuestions.length;
+      document.getElementById("statMissed").textContent = missedCount;
+      document.getElementById("missedBadge").textContent = `(${missedCount})`;
+      const btnMissed = document.getElementById("btnTestMissed");
+      btnMissed.disabled = missedCount === 0;
+      document.getElementById("missedHint").textContent = missedCount === 0
+        ? "لا توجد أخطاء متراكمة حالياً — أحسنت!"
+        : "عند الإجابة الصحيحة على أي سؤال متعثر يُزال تلقائياً من القائمة.";
+
+      const histEl = document.getElementById("sessionHistoryList");
+      if (appState.sessions.length === 0) {
+        histEl.innerHTML = `<div style="color:var(--text-muted); font-size:0.88rem;">لم تبدأ أي جلسة اختبار بعد. اختر إعداداتك بالأسفل وابدأ التسميع!</div>`;
+      } else {
+        histEl.innerHTML = appState.sessions.slice().reverse().slice(0, 15).map(s => {
+          const pct = s.total > 0 ? Math.round((s.score / s.total) * 100) : 0;
+          const cls = pct >= 80 ? "score-high" : (pct >= 50 ? "score-mid" : "score-low");
+          return `
+            <div class="history-item">
+              <div>
+                <strong>${s.modeLabel}</strong>
+                <span style="color:var(--text-muted); font-size:0.8rem;"> • ${s.scopeLabel} • ${s.date}</span>
+              </div>
+              <span class="history-score ${cls}">${s.score} / ${s.total} (${pct}%)</span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function startQuiz(questions, modeLabel, scopeLabel, isMissedMode = false) {
+      if (!questions || questions.length === 0) return;
+      currentQuiz = {
+        active: true,
+        isMissedMode,
+        questions,
+        index: 0,
+        score: 0,
+        answeredCurrent: false,
+        wrongInSession: [],
+        modeLabel,
+        scopeLabel
+      };
+      showView("viewQuiz");
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = currentQuiz.questions[currentQuiz.index];
+      const total = currentQuiz.questions.length;
+      currentQuiz.answeredCurrent = false;
+
+      document.getElementById("quizProgressText").textContent = `السؤال ${currentQuiz.index + 1} من ${total}`;
+      document.getElementById("quizScoreLive").textContent = `الصحيحة: ${currentQuiz.score}`;
+      document.getElementById("quizProgressBar").style.width = `${Math.round((currentQuiz.index / total) * 100)}%`;
+
+      document.getElementById("questionMeta").innerHTML = `
+        <span class="meta-tag">${q.category}</span>
+        <span class="meta-tag gold">صفحة ${q.page} • الربع ${q.rub}</span>
+      `;
+      document.getElementById("questionInstruction").textContent = q.instruction;
+      document.getElementById("questionPromptBox").innerHTML = q.promptHtml;
+      document.getElementById("feedbackContainer").innerHTML = "";
+      document.getElementById("nextBtnWrap").classList.add("hidden");
+
+      const optsEl = document.getElementById("optionsContainer");
+      const orderEl = document.getElementById("orderingContainer");
+
+      if (q.type === "mcq") {
+        optsEl.classList.remove("hidden");
+        orderEl.classList.add("hidden");
+        const letters = ["أ", "ب", "ج", "د"];
+        optsEl.innerHTML = q.options.map((opt, idx) => `
+          <button class="option-btn" data-idx="${idx}">
+            <span class="option-letter">${letters[idx] || (idx + 1)}</span>
+            <span>${opt}</span>
+          </button>
+        `).join("");
+
+        optsEl.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => handleMcqAnswer(parseInt(btn.dataset.idx, 10)));
+        });
+      } else if (q.type === "order") {
+        optsEl.classList.add("hidden");
+        orderEl.classList.remove("hidden");
+        document.getElementById("btnCheckOrder").disabled = false;
+        currentOrderItems = q.items.map(item => ({ ...item }));
+        renderOrderList();
+      }
+    }
+
+    function renderOrderList() {
+      const listEl = document.getElementById("orderingList");
+      listEl.innerHTML = currentOrderItems.map((item, idx) => `
+        <div class="order-item">
+          <span class="order-num">${idx + 1}</span>
+          <span class="order-text">${item.text}</span>
+          <div class="order-arrows">
+            <button class="arrow-btn" data-dir="up" data-idx="${idx}" ${idx === 0 || currentQuiz.answeredCurrent ? "disabled" : ""} title="أعلى">▲</button>
+            <button class="arrow-btn" data-dir="down" data-idx="${idx}" ${idx === currentOrderItems.length - 1 || currentQuiz.answeredCurrent ? "disabled" : ""} title="أسفل">▼</button>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".arrow-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = parseInt(btn.dataset.idx, 10);
+          const dir = btn.dataset.dir;
+          if (dir === "up" && i > 0) {
+            [currentOrderItems[i - 1], currentOrderItems[i]] = [currentOrderItems[i], currentOrderItems[i - 1]];
+          } else if (dir === "down" && i < currentOrderItems.length - 1) {
+            [currentOrderItems[i + 1], currentOrderItems[i]] = [currentOrderItems[i], currentOrderItems[i + 1]];
+          }
+          renderOrderList();
+        });
+      });
+    }
+
+    function recordAnswerResult(q, isCorrect) {
+      appState.totalAnswered += 1;
+      if (isCorrect) {
+        appState.totalCorrect += 1;
+        currentQuiz.score += 1;
+        appState.missedQuestions = appState.missedQuestions.filter(m => m.uid !== q.uid);
+      } else {
+        currentQuiz.wrongInSession.push(q);
+        if (!appState.missedQuestions.some(m => m.uid === q.uid)) {
+          appState.missedQuestions.push(q);
+        }
+      }
+      saveState();
+      document.getElementById("quizScoreLive").textContent = `الصحيحة: ${currentQuiz.score}`;
+    }
+
+    function showFeedback(isCorrect, q) {
+      const fbEl = document.getElementById("feedbackContainer");
+      fbEl.innerHTML = `
+        <div class="feedback-box ${isCorrect ? "ok" : "err"}">
+          <div class="feedback-status">
+            <span>${isCorrect ? "✅ إجابة صحيحة وموفّقة!" : "❌ إجابة غير دقيقة — راجع الرابط لتثبيتها"}</span>
+          </div>
+          <div class="logic-link-card">
+            <div class="logic-link-title">💡 الرابط المنطقي والسياقي:</div>
+            <div class="logic-link-text">${q.link}</div>
+          </div>
+        </div>
+      `;
+      const nextWrap = document.getElementById("nextBtnWrap");
+      nextWrap.classList.remove("hidden");
+      const isLast = currentQuiz.index === currentQuiz.questions.length - 1;
+      document.getElementById("btnNextQuestion").textContent = isLast ? "عرض النتيجة النهائية ←" : "السؤال التالي ←";
+    }
+
+    function handleMcqAnswer(chosenIdx) {
+      if (currentQuiz.answeredCurrent) return;
+      currentQuiz.answeredCurrent = true;
+      const q = currentQuiz.questions[currentQuiz.index];
+      const isCorrect = chosenIdx === q.correctIdx;
+
+      document.querySelectorAll("#optionsContainer .option-btn").forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIdx) btn.classList.add("correct");
+        else if (idx === chosenIdx && !isCorrect) btn.classList.add("wrong");
+      });
+
+      recordAnswerResult(q, isCorrect);
+      showFeedback(isCorrect, q);
+    }
+
+    document.getElementById("btnCheckOrder").addEventListener("click", () => {
+      if (currentQuiz.answeredCurrent) return;
+      currentQuiz.answeredCurrent = true;
+      const q = currentQuiz.questions[currentQuiz.index];
+      const isCorrect = currentOrderItems.every((item, idx) => item.n === q.correctOrder[idx]);
+
+      document.getElementById("btnCheckOrder").disabled = true;
+      if (!isCorrect) {
+        currentOrderItems = q.correctOrder.map(num => {
+          const found = AYAHS.find(a => a.n === num);
+          return { n: num, text: `(${num}) ` + truncateText(found.t, 16) };
+        });
+      }
+      renderOrderList();
+      recordAnswerResult(q, isCorrect);
+      showFeedback(isCorrect, q);
+    });
+
+    document.getElementById("btnNextQuestion").addEventListener("click", () => {
+      if (currentQuiz.index < currentQuiz.questions.length - 1) {
+        currentQuiz.index += 1;
+        renderCurrentQuestion();
+      } else {
+        finishQuizSession(true);
+      }
+    });
+
+    function finishQuizSession(completedAll) {
+      const answeredCount = currentQuiz.index + (currentQuiz.answeredCurrent ? 1 : 0);
+      if (answeredCount > 0) {
+        appState.sessionsCount += 1;
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("ar-EG", { month: "short", day: "numeric" });
+        appState.sessions.push({
+          date: dateStr,
+          modeLabel: currentQuiz.modeLabel,
+          scopeLabel: currentQuiz.scopeLabel,
+          score: currentQuiz.score,
+          total: completedAll ? currentQuiz.questions.length : answeredCount
+        });
+        saveState();
+      }
+      currentQuiz.active = false;
+
+      if (!completedAll) {
+        renderDashboard();
+        showView("viewHome");
+        return;
+      }
+
+      const total = currentQuiz.questions.length;
+      const pct = total > 0 ? Math.round((currentQuiz.score / total) * 100) : 0;
+      document.getElementById("resultsSummaryGrid").innerHTML = `
+        <div class="stat-box"><div class="stat-value">${currentQuiz.score} / ${total}</div><div class="stat-label">النتيجة</div></div>
+        <div class="stat-box"><div class="stat-value gold">${pct}%</div><div class="stat-label">نسبة الإتقان</div></div>
+        <div class="stat-box"><div class="stat-value danger">${currentQuiz.wrongInSession.length}</div><div class="stat-label">الأخطاء</div></div>
+      `;
+
+      const retryBtn = document.getElementById("btnRetryWrongNow");
+      retryBtn.classList.toggle("hidden", currentQuiz.wrongInSession.length === 0);
+
+      const reviewEl = document.getElementById("resultsWrongReview");
+      if (currentQuiz.wrongInSession.length === 0) {
+        reviewEl.innerHTML = `<div class="feedback-box ok"><strong>ما شاء الله!</strong> أتقنت جميع أسئلة هذه الجلسة دون أخطاء.</div>`;
+      } else {
+        reviewEl.innerHTML = `<h3 style="color:var(--emerald); margin-bottom:10px;">مراجعة أخطاء الجلسة وروابطها المنطقية:</h3>` +
+          currentQuiz.wrongInSession.map(w => `
+            <div class="logic-link-card" style="margin-bottom:10px;">
+              <div class="logic-link-title">${w.category} (ص ${w.page})</div>
+              <div style="font-family:var(--font-quran); font-size:1.18rem; margin-bottom:6px;">${w.promptHtml}</div>
+              <div class="logic-link-text"><strong>الرابط:</strong> ${w.link}</div>
+            </div>
+          `).join("");
+      }
+
+      showView("viewResults");
+    }
+
+    let currentReaderPage = 2;
+
+    function initReader() {
+      const sel = document.getElementById("readerPageSelect");
+      for (let p = 2; p <= 21; p++) {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = `صفحة ${p}`;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener("change", () => renderReaderPage(parseInt(sel.value, 10)));
+      document.getElementById("btnPrevPage").addEventListener("click", () => {
+        if (currentReaderPage > 2) renderReaderPage(currentReaderPage - 1);
+      });
+      document.getElementById("btnNextPage").addEventListener("click", () => {
+        if (currentReaderPage < 21) renderReaderPage(currentReaderPage + 1);
+      });
+      renderReaderPage(2);
+    }
+
+    function renderReaderPage(pageNum) {
+      currentReaderPage = pageNum;
+      document.getElementById("readerPageSelect").value = pageNum;
+      const verses = AYAHS.filter(a => a.p === pageNum);
+      const rubs = [...new Set(verses.map(v => v.r))].join("، ");
+      document.getElementById("readerPageInfo").textContent = `الآيات ${verses[0].n} – ${verses[verses.length - 1].n} • الربع ${rubs}`;
+      document.getElementById("btnPrevPage").disabled = pageNum <= 2;
+      document.getElementById("btnNextPage").disabled = pageNum >= 21;
+
+      document.getElementById("readerVersesContainer").innerHTML = verses.map(v => `
+        <div class="reader-verse">
+          <div class="reader-verse-text">${v.t} <span class="ayah-num">${v.n}</span></div>
+          <div class="reader-verse-link">💡 <strong>الرابط:</strong> ${v.link}</div>
+        </div>
+      `).join("");
+    }
+
+    let modalCallback = null;
+    function openModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      modalCallback = onConfirm;
+      document.getElementById("confirmModal").classList.add("open");
+    }
+
+    document.getElementById("modalCancel").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.remove("open");
+      modalCallback = null;
+    });
+    document.getElementById("modalConfirm").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.remove("open");
+      if (modalCallback) modalCallback();
+      modalCallback = null;
+    });
+
+    document.getElementById("tabHome").addEventListener("click", () => { renderDashboard(); showView("viewHome"); });
+    document.getElementById("tabReader").addEventListener("click", () => showView("viewReader"));
+
+    document.querySelectorAll("#modeSelector .mode-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modeSelector .mode-pill").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedMode = btn.dataset.mode;
+      });
+    });
+
+    document.getElementById("scopeType").addEventListener("change", (e) => {
+      document.getElementById("pageRangeGroup").classList.toggle("hidden", e.target.value !== "pages");
+      document.getElementById("rubSelectGroup").classList.toggle("hidden", e.target.value !== "rub");
+    });
+
+    document.getElementById("btnStartQuiz").addEventListener("click", () => {
+      const scoped = getScopedAyahs();
+      const difficulty = document.getElementById("difficultySelect").value;
+      const count = parseInt(document.getElementById("countSelect").value, 10) || 20;
+      const pool = buildQuestionPool(selectedMode, scoped.list, difficulty);
+      const selected = pool.slice(0, Math.min(count, pool.length));
+      const modeTitle = document.querySelector("#modeSelector .mode-pill.selected .mode-pill-title").textContent.trim();
+      startQuiz(selected, modeTitle, scoped.label, false);
+    });
+
+    document.getElementById("btnTestMissed").addEventListener("click", () => {
+      if (appState.missedQuestions.length === 0) return;
+      startQuiz(shuffle(appState.missedQuestions), "مراجعة الأسئلة المتعثرة", "الأخطاء السابقة", true);
+    });
+
+    document.getElementById("btnEndQuiz").addEventListener("click", () => {
+      openModal(
+        "إنهاء الاختبار والعودة للرئيسية",
+        "هل تريد إنهاء الاختبار الحالي والعودة إلى الصفحة الرئيسية؟ سيتم حفظ الأسئلة التي أجبت عنها في سجلك تلقائياً.",
+        () => finishQuizSession(false)
+      );
+    });
+
+    document.getElementById("btnResetStats").addEventListener("click", () => {
+      openModal(
+        "مسح سجل التقدم",
+        "هل أنت متأكد من حذف عدد الجلسات وسجل الأسئلة المتعثرة المحفوظة على هذا الجهاز؟",
+        () => {
+          appState = { sessionsCount: 0, totalAnswered: 0, totalCorrect: 0, sessions: [], missedQuestions: [] };
+          saveState();
+          renderDashboard();
+        }
+      );
+    });
+
+    document.getElementById("btnBackHomeFromResults").addEventListener("click", () => {
+      renderDashboard();
+      showView("viewHome");
+    });
+    document.getElementById("btnRetryWrongNow").addEventListener("click", () => {
+      if (currentQuiz.wrongInSession.length === 0) return;
+      startQuiz(shuffle(currentQuiz.wrongInSession), "إعادة أخطاء الجلسة", currentQuiz.scopeLabel, true);
+    });
+
+    
+    async function checkAnnouncements() {
+      try {
+        if (!window.location.protocol.startsWith("http")) return;
+        const res = await fetch("./announcements.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.active || !data.id) return;
+        let dismissed = null;
+        try { dismissed = localStorage.getItem("baqarah_dismissed_notice"); } catch (e) {}
+        if (dismissed === data.id) return;
+        document.getElementById("noticeBadge").textContent = data.badge || "إشعار جديد";
+        document.getElementById("noticeTitle").textContent = data.title || "";
+        document.getElementById("noticeMessage").textContent = data.message || "";
+        const banner = document.getElementById("announcementBanner");
+        banner.classList.remove("hidden");
+        document.getElementById("btnDismissNotice").onclick = () => {
+          banner.classList.add("hidden");
+          try { localStorage.setItem("baqarah_dismissed_notice", data.id); } catch (e) {}
+        };
+      } catch (e) {}
+    }
+
+    window.addEventListener("popstate", () => {
+      if (currentQuiz.active) {
+        finishQuizSession(false);
+      } else {
+        renderDashboard();
+        showView("viewHome");
+      }
+    });
+
+    loadState();
+    renderDashboard();
+    initReader();
+    checkAnnouncements();
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

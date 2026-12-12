@@ -1,0 +1,27 @@
+{
+  "name": "مُتقِن سورة البقرة — اختبار الحفظ والربط",
+  "short_name": "مُتقِن البقرة",
+  "description": "تطبيق تفاعلي لاختبار حفظ سورة البقرة (ص 2–21) وفق مصحف المدينة المنورة مع الروابط المنطقية والمتشابهات، يعمل بدون إنترنت.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6EE",
+  "theme_color": "#1B4D3E",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
